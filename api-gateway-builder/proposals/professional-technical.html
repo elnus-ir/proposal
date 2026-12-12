@@ -86,7 +86,31 @@ body>main footer{border-color:var(--border)!important}
  body>main h1,body>main h2,body>main h3,body>main p,body>main li,body>main td{color:#222!important}
 }
 </style>
-</head><body><aside class="proposal-sidebar"><a class="proposal-brand" href="../index.html"><span class="brand-mark">e</span><span><b>ELNUS</b><small>إلنوس | پیشنهادهای سازمانی</small></span></a><div class="sidebar-label">ناوبری سند</div><nav id="proposal-toc"></nav><div class="sidebar-bottom"><a href="../index.html">← بازگشت به معرفی محصول</a><div class="switch-doc"><a href="professional-technical.html">پروپوزال فنی</a><a href="professional-commercial.html">پروپوزال تجاری</a></div></div></aside><div class="proposal-topbar"><span>API Gateway Builder <b>/ Professional</b> <small>/ پروپوزال فنی</small></span><a href="../index.html">صفحه معرفی محصول ↗</a></div><main>
+<style id="elnus-editorial-sidebar">
+/* Editorial documentation navigation — intentionally distinct from the ELNUS admin UI */
+.proposal-sidebar{background:#13131b!important;border-left:1px solid #292936!important;padding:30px 24px 24px!important;box-shadow:none!important}
+.proposal-brand{gap:0!important;align-items:flex-start!important;padding:2px 0 25px!important;border-bottom:1px solid #292936!important}
+.proposal-brand .brand-mark{display:none!important}
+.proposal-brand b{font-size:19px!important;letter-spacing:1.6px!important;font-weight:800!important;color:#f5f5f7!important}
+.proposal-brand small{font-size:10px!important;letter-spacing:0!important;color:#9292a3!important;margin-top:3px}
+.sidebar-label{font-size:10px!important;letter-spacing:.3px!important;color:#ff9a8f!important;font-weight:700!important;margin:26px 0 12px!important}
+#proposal-toc{display:block!important;border-right:1px solid #343441!important;margin-right:3px!important;padding-right:15px!important;gap:0!important}
+#proposal-toc a{position:relative!important;display:block!important;padding:7px 0!important;margin:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#a6a6b5!important;font-size:11px!important;line-height:1.85!important;transition:color .18s ease!important}
+#proposal-toc a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important}
+#proposal-toc a.active{color:#fff!important;background:transparent!important;box-shadow:none!important;font-weight:700!important}
+#proposal-toc a.active:before{content:"";position:absolute;right:-18px;top:15px;width:5px;height:5px;border-radius:50%;background:#ff7566;box-shadow:0 0 0 4px #ff75661c}
+.sidebar-bottom{margin-top:auto!important;padding-top:22px!important;gap:15px!important;border-top:1px solid #292936!important}
+.sidebar-bottom>a{font-size:11px!important;color:#ff9b90!important;font-weight:600!important}
+.switch-doc{border-top:0!important;padding-top:0!important;gap:9px!important}
+.switch-doc:before{content:"مطالعه اسناد مرتبط";display:block;color:#777789;font-size:9px;font-weight:700;margin-bottom:2px}
+.switch-doc a{display:block!important;color:#b9b9c7!important;font-size:10px!important;padding:2px 0!important}
+.switch-doc a:hover{color:#fff!important}
+@media(max-width:850px){
+ .proposal-sidebar{width:290px!important;padding:25px 22px 22px!important;background:#13131b!important;box-shadow:-18px 0 50px #0008!important}
+ .proposal-sidebar.open{transform:translateX(0)!important}
+}
+</style>
+</head><body><aside class="proposal-sidebar"><a class="proposal-brand" href="../index.html"><span><b>ELNUS</b><small>إلنوس | کتابخانه پیشنهادهای سازمانی</small></span></a><div class="sidebar-label">فهرست این سند</div><nav id="proposal-toc" aria-label="فهرست مطالب سند"></nav><div class="sidebar-bottom"><a href="../index.html">← بازگشت به معرفی محصول</a><div class="switch-doc"><a href="professional-technical.html">پروپوزال فنی</a><a href="professional-commercial.html">پروپوزال تجاری</a></div></div></aside><div class="proposal-topbar"><span>API Gateway Builder <b>/ Professional</b> <small>/ پروپوزال فنی</small></span><a href="../index.html">صفحه معرفی محصول ↗</a></div><main>
 <header class="hero"><div class="eyebrow">ELNUS إلنوس · API GATEWAY BUILDER</div><h1>پیشنهاد فنی استقرار On-Premise — بسته Professional</h1><p>چارچوب فنی اولیه برای ارزیابی دامنه محصول، معماری استقرار و مسیر اجرای پروژه در زیرساخت اختصاصی سازمان.</p><div class="meta"><span class="tag">بسته Professional</span><span class="tag">On-Premise</span><span class="tag">نسخه پیشنهادی برای بررسی</span></div></header>
 <section><h2>۱. هدف و مبنای پیشنهاد</h2><p>این سند دامنه پیشنهادی بسته Professional از محصول API Gateway Builder را برای استقرار در زیرساخت سازمان معرفی می‌کند. دامنه نهایی، پیکربندی محیط‌ها، اتصال به سامانه‌های سازمان و معیارهای پذیرش پس از برگزاری جلسات کشف نیازمندی (Discovery) و بررسی پیش‌نیازهای فنی تثبیت می‌شود.</p><div class="callout"><b>اصل دامنه:</b> بسته Professional یک سطح تجاری مشخص از یک محصول واحد است. انتخاب این بسته، دامنه قابلیت‌های قابل استفاده را تعیین می‌کند؛ خدمات نصب، یکپارچه‌سازی، توسعه اختصاصی، ظرفیت Runtime و پشتیبانی عملیاتی در صورت نیاز جداگانه در پیشنهاد و قرارداد نهایی مشخص می‌شوند.</div></section>
 <section><h2>۲. معرفی محصول</h2><p>ELNUS API Gateway Builder محیطی برای طراحی، انتشار، ایمن‌سازی و مدیریت APIهاست. سازمان می‌تواند APIهای داخلی یا بیرونی را در قالب Endpoint تعریف کند، روش اجرای هر Endpoint را پیکربندی نماید، دسترسی مصرف‌کنندگان را کنترل کند و چرخه انتشار و پایش APIها را مدیریت نماید.</p><p>محصول در قالب On-Premise در زیرساخت مورد توافق سازمان مستقر می‌شود. معماری نهایی نصب، وابستگی‌ها، توپولوژی محیط‌ها و مرزبندی مسئولیت زیرساختی در سند معماری استقرار و پس از Discovery تعیین خواهد شد.</p></section>
