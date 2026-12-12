@@ -33,25 +33,44 @@
 @media(max-width:420px){.steps{grid-template-columns:1fr}.hero-meta{gap:15px}.hero h1{font-size:25px}}
 @media print{body{background:#fff;color:#222}.sidebar,.topbar,.backtop,.overlay{display:none!important}.main{margin:0}.hero{background:#242344!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:25px}.content{max-width:none;padding:0 20px}.section{padding-top:25px;break-inside:avoid}.card,.step,.package,.layer,.doc{break-inside:avoid;background:#f7f7fa!important;color:#222;border-color:#ddd}.card p,.package p,.package ul,.step p,td{color:#444}.section h2,.card h3,.package h3,.step b{color:#222}.table-wrap{overflow:visible}table{min-width:0;font-size:8px}.footer{color:#555}}
 </style>
+<style id="elnus-editorial-sidebar">
+/* Editorial product navigation — intentionally distinct from the ELNUS admin UI */
+.sidebar{background:#13131b!important;border-left:1px solid #292936!important;padding:30px 24px 24px!important;box-shadow:none!important}
+.brand{display:block!important;padding:2px 0 25px!important;border-bottom:1px solid #292936!important}
+.brand-mark{display:none!important}
+.brand-name{font-size:19px!important;letter-spacing:1.6px!important;font-weight:800!important;text-align:right!important;color:#f5f5f7!important}
+.brand-name small{font-size:10px!important;letter-spacing:0!important;color:#9292a3!important;margin-top:3px}
+.side-label{font-size:10px!important;letter-spacing:.3px!important;color:#ff9a8f!important;font-weight:700!important;margin:26px 0 12px!important}
+.side-nav{display:block!important;border-right:1px solid #343441!important;margin-right:3px!important;padding-right:15px!important;gap:0!important}
+.side-nav a{position:relative!important;display:block!important;padding:7px 0!important;margin:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#a6a6b5!important;font-size:11px!important;line-height:1.85!important;transition:color .18s ease!important}
+.side-nav a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important}
+.side-nav a.active{color:#fff!important;background:transparent!important;box-shadow:none!important;font-weight:700!important}
+.side-nav a.active:before{content:"";position:absolute;right:-18px;top:15px;width:5px;height:5px;border-radius:50%;background:#ff7566;box-shadow:0 0 0 4px #ff75661c}
+.nav-icon{display:none!important}
+.side-bottom{margin-top:auto!important;padding:22px 0 0!important;border-top:1px solid #292936!important}
+.side-note{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;color:#9292a3!important;font-size:10px!important;line-height:1.9!important}
+.side-note b{font-size:10px!important;color:#ff9a8f!important;font-weight:700!important;margin-bottom:6px!important}
+@media(max-width:760px){.sidebar{width:285px!important;padding:25px 22px 22px!important;background:#13131b!important;box-shadow:-18px 0 50px #0008!important}.sidebar.open{transform:translateX(0)!important}}
+</style>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">e</div><div class="brand-name">ELNUS<small>إلنوس | پلتفرم خدمات دیجیتال</small></div></div>
- <div class="side-label">راهنمای مطالعه</div>
+ <div class="brand"><div class="brand-name">ELNUS<small>إلنوس | معرفی محصول و پیشنهادهای سازمانی</small></div></div>
+ <div class="side-label">در این معرفی</div>
  <nav class="side-nav" aria-label="فهرست مطالب">
-  <a class="active" href="#overview"><span class="nav-icon">⌂</span>معرفی و چشم‌انداز</a>
-  <a href="#capabilities"><span class="nav-icon">◇</span>قابلیت‌های محصول</a>
-  <a href="#architecture"><span class="nav-icon">▤</span>معماری و استقرار</a>
-  <a href="#packages"><span class="nav-icon">▦</span>بسته‌های محصول</a>
-  <a href="#comparison"><span class="nav-icon">≡</span>مقایسه بسته‌ها</a>
-  <a href="#security"><span class="nav-icon">◈</span>امنیت و کنترل دسترسی</a>
-  <a href="#delivery"><span class="nav-icon">⇢</span>روش اجرا و تحویل</a>
-  <a href="#commercial"><span class="nav-icon">◫</span>چارچوب تجاری</a>
-  <a href="#documents"><span class="nav-icon">▧</span>پروپوزال‌ها و اسناد</a>
-  <a href="#next"><span class="nav-icon">✓</span>گام‌های بعدی</a>
+  <a class="active" href="#overview">معرفی و چشم‌انداز</a>
+  <a href="#capabilities">قابلیت‌های محصول</a>
+  <a href="#architecture">معماری و استقرار</a>
+  <a href="#packages">بسته‌های محصول</a>
+  <a href="#comparison">مقایسه بسته‌ها</a>
+  <a href="#security">امنیت و کنترل دسترسی</a>
+  <a href="#delivery">روش اجرا و تحویل</a>
+  <a href="#commercial">چارچوب تجاری</a>
+  <a href="#documents">پروپوزال‌ها و اسناد</a>
+  <a href="#next">گام‌های بعدی</a>
  </nav>
- <div class="side-bottom"><div class="side-note"><b>درباره این صفحه</b>این صفحه برای آشنایی اولیه با API Gateway Builder و چارچوب استقرار سازمانی تهیه شده است. جزئیات نهایی پس از جلسه شناخت نیازمندی‌ها مشخص می‌شود.</div></div>
+ <div class="side-bottom"><div class="side-note"><b>درباره این معرفی</b>این صفحه برای آشنایی اولیه با API Gateway Builder و چارچوب استقرار سازمانی تهیه شده است. جزئیات نهایی پس از جلسه شناخت نیازمندی‌ها مشخص می‌شود.</div></div>
 </aside>
 <div class="overlay" id="overlay"></div>
 <div class="main">
