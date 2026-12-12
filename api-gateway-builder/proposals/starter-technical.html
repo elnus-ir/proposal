@@ -1,582 +1,1378 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111118"><title>Elnus | پیشنهاد اولیه استقرار Starter</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
-:root{
- --bg:#FAFAF8;--surface:#fff;--surface2:#F5F5F2;--text:#202124;
- --muted:#65656F;--subtle:#92929B;--border:#E7E5E4;
- --accent:#E86A5B;--soft:#FFF0ED;--deep:#27264A;
- --purple:#5B5CE2;--purple-soft:#F5F4FF;
- --green:#24856A;--green-soft:#EAF6F1;--amber:#A66A17;--amber-soft:#FFF5E5;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.95 'Vazirmatn',Tahoma,sans-serif}
-.page{max-width:1050px;margin:auto;padding:30px 27px 65px}
-.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:30px}
-.logo{font-size:23px;font-weight:800;color:var(--deep);letter-spacing:-1px}
-.logo span{color:var(--accent)}
-.meta{text-align:left;color:var(--muted);font-size:11px}
-.hero{background:linear-gradient(125deg,#27264A,#38366F);color:#fff;border-radius:19px;padding:40px 42px;margin-bottom:30px}
-.eyebrow{font-size:11px;color:#FFB0A6;font-weight:700}
-h1{font-size:28px;line-height:1.6;margin:8px 0 12px;font-weight:800}
-.hero p{color:#E7E5F5;max-width:800px;margin:0}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.tags span{border:1px solid #ffffff35;padding:3px 11px;border-radius:20px;font-size:10px;color:#F1F0FC}
-h2{font-size:19px;color:var(--deep);margin:38px 0 13px}
-h3{font-size:15px;color:var(--deep);margin:0 0 8px}
-p{margin:8px 0 13px}
-.lead{font-size:15px;color:var(--muted)}
-.section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:21px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px}
-.card p{color:var(--muted);font-size:12px;margin-bottom:0}
-.number{color:var(--accent);font-weight:800;font-size:11px}
-.callout{background:var(--soft);border-right:4px solid var(--accent);padding:15px 18px;border-radius:8px;margin:17px 0}
-.callout.purple{background:var(--purple-soft);border-color:var(--purple)}
-.callout.green{background:var(--green-soft);border-color:var(--green)}
-.callout.amber{background:var(--amber-soft);border-color:var(--amber)}
-.callout strong{display:block;color:var(--deep);margin-bottom:4px}
-ul{padding-right:21px;margin:8px 0}
-li{margin:5px 0;color:var(--muted)}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:12px}
-th,td{border:1px solid var(--border);padding:11px 12px;text-align:right;vertical-align:top}
-th{background:var(--surface2);color:var(--deep)}
-td{color:var(--muted)}
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:15px 0}
-.table-wrap table{border:0}
-.phase{border:1px solid var(--border);border-radius:13px;background:#fff;padding:19px;margin:13px 0;break-inside:avoid}
-.phase-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.phase-label{font-size:10px;color:var(--accent);font-weight:800}
-.phase h3{font-size:16px}
-.badge{font-size:10px;border-radius:20px;padding:3px 10px;background:var(--purple-soft);color:var(--purple);white-space:nowrap}
-.badge.green{background:var(--green-soft);color:var(--green)}
-.check{list-style:none;padding:0}
-.check li{position:relative;padding-right:23px}
-.check li:before{content:"✓";position:absolute;right:0;color:var(--green);font-weight:800}
-.flow{display:flex;align-items:stretch;gap:9px;margin:20px 0}
-.flow-item{flex:1;background:#fff;border:1px solid var(--border);border-radius:10px;padding:13px;text-align:center}
-.flow-item b{display:block;color:var(--deep);font-size:12px}
-.flow-item small{font-size:10px;color:var(--muted)}
-.flow-arrow{align-self:center;color:var(--subtle)}
-.note{font-size:11px;color:var(--subtle)}
-.footer{border-top:1px solid var(--border);margin-top:45px;padding-top:18px;display:flex;justify-content:space-between;color:var(--subtle);font-size:11px}
-.actions{display:flex;justify-content:flex-end;margin-bottom:14px}
-button{background:var(--deep);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:12px 'Vazirmatn';cursor:pointer}
-@media(max-width:700px){
- .page{padding:16px}
- .hero{padding:27px 21px}
- h1{font-size:22px}
- .grid,.grid3{grid-template-columns:1fr}
- .flow{flex-direction:column}
- .flow-arrow{transform:rotate(-90deg);text-align:center}
- .top{align-items:flex-start}
- .meta{max-width:140px}
- .footer{display:block}
-}
-@media print{
- body{background:#fff;font-size:11px}
- .page{max-width:none;padding:0}
- .actions{display:none}
- .hero,.callout,.badge,.phase{print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .section,.card,.phase{break-inside:avoid}
- h2{break-after:avoid}
- .table-wrap{overflow:visible}
- table{font-size:10px}
-}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111118">
+    <title>Elnus | پیشنهاد اولیه استقرار Starter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --bg: #FAFAF8;
+            --surface: #fff;
+            --surface2: #F5F5F2;
+            --text: #202124;
+            --muted: #65656F;
+            --subtle: #92929B;
+            --border: #E7E5E4;
+            --accent: #E86A5B;
+            --soft: #FFF0ED;
+            --deep: #27264A;
+            --purple: #5B5CE2;
+            --purple-soft: #F5F4FF;
+            --green: #24856A;
+            --green-soft: #EAF6F1;
+            --amber: #A66A17;
+            --amber-soft: #FFF5E5;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 14px/1.95 'Vazirmatn',Tahoma,sans-serif
+        }
+
+        .page {
+            max-width: 1050px;
+            margin: auto;
+            padding: 30px 27px 65px
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 18px;
+            margin-bottom: 30px
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--deep);
+            letter-spacing: -1px
+        }
+
+            .logo span {
+                color: var(--accent)
+            }
+
+        .meta {
+            text-align: left;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .hero {
+            background: linear-gradient(125deg,#27264A,#38366F);
+            color: #fff;
+            border-radius: 19px;
+            padding: 40px 42px;
+            margin-bottom: 30px
+        }
+
+        .eyebrow {
+            color: #FFB8AF;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.6;
+            margin: 8px 0 12px;
+            font-weight: 800
+        }
+
+        .hero p {
+            color: #E7E5F5;
+            max-width: 800px;
+            margin: 0
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 22px
+        }
+
+            .tags span {
+                border: 1px solid #ffffff35;
+                padding: 3px 11px;
+                border-radius: 20px;
+                font-size: 10px;
+                color: #F1F0FC
+            }
+
+        h2 {
+            font-size: 19px;
+            color: var(--deep);
+            margin: 38px 0 13px
+        }
+
+        h3 {
+            font-size: 15px;
+            color: var(--deep);
+            margin: 0 0 8px
+        }
+
+        p {
+            margin: 8px 0 13px
+        }
+
+        .lead {
+            font-size: 15px;
+            color: var(--muted)
+        }
+
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 21px;
+            margin: 14px 0
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 13px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 12px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 17px
+        }
+
+            .card p {
+                color: var(--muted);
+                font-size: 12px;
+                margin-bottom: 0
+            }
+
+        .number {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 11px
+        }
+
+        .callout {
+            background: var(--soft);
+            border-right: 4px solid var(--accent);
+            padding: 15px 18px;
+            border-radius: 8px;
+            margin: 17px 0
+        }
+
+            .callout.purple {
+                background: var(--purple-soft);
+                border-color: var(--purple)
+            }
+
+            .callout.green {
+                background: var(--green-soft);
+                border-color: var(--green)
+            }
+
+            .callout.amber {
+                background: var(--amber-soft);
+                border-color: var(--amber)
+            }
+
+            .callout strong {
+                display: block;
+                margin-bottom: 4px
+            }
+
+        ul {
+            padding-right: 21px;
+            margin: 8px 0
+        }
+
+        li {
+            margin: 5px 0;
+            color: var(--muted)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            font-size: 12px
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 11px 12px;
+            text-align: right;
+            vertical-align: top
+        }
+
+        th {
+            background: var(--surface2);
+            color: var(--deep)
+        }
+
+        td {
+            color: var(--muted)
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 15px 0
+        }
+
+            .table-wrap table {
+                border: 0
+            }
+
+        .phase {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 19px;
+            margin: 13px 0;
+            break-inside: avoid
+        }
+
+        .phase-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
+        }
+
+        .phase-label {
+            font-size: 10px;
+            color: var(--accent);
+            font-weight: 800
+        }
+
+        .phase h3 {
+            font-size: 16px
+        }
+
+        .badge {
+            font-size: 10px;
+            border-radius: 20px;
+            padding: 3px 10px;
+            background: var(--purple-soft);
+            color: var(--purple);
+            white-space: nowrap
+        }
+
+            .badge.green {
+                background: var(--green-soft);
+                color: var(--green)
+            }
+
+        .check {
+            list-style: none;
+            padding: 0
+        }
+
+            .check li {
+                position: relative;
+                padding-right: 23px
+            }
+
+                .check li:before {
+                    content: "✓";
+                    position: absolute;
+                    right: 0;
+                    color: var(--green);
+                    font-weight: 800
+                }
+
+        .flow {
+            display: flex;
+            align-items: stretch;
+            gap: 9px;
+            margin: 20px 0
+        }
+
+        .flow-item {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px;
+            text-align: center
+        }
+
+            .flow-item b {
+                display: block;
+                font-size: 12px
+            }
+
+            .flow-item small {
+                font-size: 10px;
+                color: var(--muted)
+            }
+
+        .flow-arrow {
+            align-self: center;
+            color: var(--subtle)
+        }
+
+        .note {
+            font-size: 11px;
+            color: var(--subtle)
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            margin-top: 45px;
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            color: var(--subtle);
+            font-size: 11px
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 14px
+        }
+
+        button {
+            background: var(--deep);
+            color: #fff;
+            border: 0;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font: 12px 'Vazirmatn';
+            cursor: pointer
+        }
+
+        @media(max-width:700px) {
+            .page {
+                padding: 16px
+            }
+
+            .hero {
+                padding: 27px 21px
+            }
+
+            h1 {
+                font-size: 22px
+            }
+
+            .grid, .grid3 {
+                grid-template-columns: 1fr
+            }
+
+            .flow {
+                flex-direction: column
+            }
+
+            .flow-arrow {
+                transform: rotate(-90deg);
+                text-align: center
+            }
+
+            .top {
+                align-items: flex-start
+            }
+
+            .meta {
+                max-width: 140px
+            }
+
+            .footer {
+                display: block
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                font-size: 11px
+            }
+
+            .page {
+                max-width: none;
+                padding: 0
+            }
+
+            .actions {
+                display: none
+            }
+
+            .hero, .callout, .badge, .phase {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact
+            }
+
+            .section, .card, .phase {
+                break-inside: avoid
+            }
+
+            h2 {
+                break-after: avoid
+            }
+
+            .table-wrap {
+                overflow: visible
+            }
+
+            table {
+                font-size: 10px
+            }
+        }
 
 
- :root{--proposal-sidebar:278px}
- html{scroll-behavior:smooth;scroll-padding-top:90px}
- body{background:#111118!important;color:#f5f5f7!important;font-family:"Vazirmatn",Tahoma,sans-serif!important}
- .proposal-sidebar{position:fixed;inset:0 0 0 auto;width:var(--proposal-sidebar);height:100vh;overflow:auto;z-index:100;background:#15151e;border-left:1px solid #30303e;padding:22px 17px;display:flex;flex-direction:column;color:#f5f5f7;font-size:12px}
- .proposal-brand{display:flex;align-items:center;gap:11px;padding:4px 5px 20px;border-bottom:1px solid #30303e;color:#fff;text-decoration:none}
- .brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(140deg,#ff7566,#d94f68);display:grid;place-items:center;font-size:21px;font-weight:900}
- .proposal-brand b{display:block;font-size:14px;letter-spacing:.5px}.proposal-brand small{display:block;color:#a5a5b5;font-size:9px}
- .sidebar-label{color:#858596;font-size:10px;font-weight:800;margin:20px 8px 8px}
- #proposal-toc{display:grid;gap:4px}#proposal-toc a{padding:8px 10px;border-radius:8px;color:#b9b9c7;text-decoration:none;font-size:11px;line-height:1.7}
- #proposal-toc a:hover,#proposal-toc a.active{background:#29283b;color:#fff;box-shadow:inset -3px 0 #ff7566}
- .sidebar-bottom{margin-top:auto;padding-top:20px;display:grid;gap:12px}.sidebar-bottom>a{color:#ff9b90;text-decoration:none;font-size:11px;font-weight:700}
- .switch-doc{border-top:1px solid #30303e;padding-top:12px;display:grid;gap:8px}.switch-doc a{color:#b9b9c7;font-size:10px;text-decoration:none}
- .proposal-topbar{position:sticky;top:0;z-index:90;margin-right:var(--proposal-sidebar);height:54px;background:#111118ed;backdrop-filter:blur(14px);border-bottom:1px solid #30303e;display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#a5a5b5;font-size:10px}
- .proposal-topbar b{color:#fff}.proposal-topbar small{font-size:10px}.proposal-topbar a{color:#ff9b90;text-decoration:none}
- body>main,body>main.page{max-width:none!important;margin:0 var(--proposal-sidebar) 0 0!important;padding:25px clamp(16px,4vw,55px) 65px!important}
- body>main .hero{border-radius:16px}
- body>main h1{scroll-margin-top:85px}
- body>main h2{scroll-margin-top:85px}
- body>main section,body>main .section{scroll-margin-top:85px}
- body>main table{max-width:100%}
- @media(max-width:850px){:root{--proposal-sidebar:0px}.proposal-sidebar{transform:translateX(105%);transition:transform .2s}.proposal-sidebar.open{transform:translateX(0)}.proposal-topbar{margin-right:0;padding:0 16px}body>main,body>main.page{margin:0!important;padding:20px 15px 50px!important}.proposal-topbar:before{content:"☰";margin-left:10px;color:#ff9b90}.proposal-sidebar{width:280px}}
- @media print{.proposal-sidebar,.proposal-topbar{display:none!important}body>main,body>main.page{margin:0!important;padding:0!important}body{background:#fff!important;color:#222!important}}
- 
-.mobile-toc{display:none;background:#242333;color:#fff;border:1px solid #45445a;border-radius:8px;padding:5px 9px;font:10px Vazirmatn;cursor:pointer}@media(max-width:850px){.mobile-toc{display:block}.proposal-topbar{justify-content:flex-start;gap:10px}.proposal-topbar>a{margin-right:auto}}</style>
-<style id="elnus-unified-dark-theme">
-/* ELNUS unified proposal theme — overrides legacy light document styles */
-:root{
- --bg:#111118;--surface:#1B1B25;--surface-2:#222230;--text:#F5F5F7;
- --muted:#A5A5B5;--border:#30303E;--accent:#FF7566;--accent-hover:#FF8A7D;
- --purple:#5B5CE2;--deep:#27264A;--green:#57C7A5;--amber:#E9BD70;
- color-scheme:dark;
-}
-html{background:var(--bg)!important;scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--bg)!important;color:var(--text)!important;font-family:"Vazirmatn",Tahoma,sans-serif!important}
-body>main,body>main.page{color:var(--text)!important}
-body>main section,body>main .section{
- background:var(--surface)!important;color:var(--text)!important;
- border:1px solid var(--border)!important;border-radius:15px!important;
- box-shadow:0 8px 26px #00000018!important;
-}
-body>main .hero{
- background:linear-gradient(125deg,#1B1B2A 0%,#27264A 58%,#302C50 100%)!important;
- color:var(--text)!important;border:1px solid #393750!important;
- box-shadow:0 14px 36px #00000025!important;
-}
-body>main .hero h1,body>main .hero h2,body>main .hero h3{color:#fff!important}
-body>main .hero p{color:#D2D1DF!important}
-body>main h1,body>main h2,body>main h3,body>main h4{
- color:#F5F5F7!important
-}
-body>main p,body>main li,body>main label,body>main td{
- color:#D0CFDA!important
-}
-body>main .muted,body>main small,body>main footer{color:var(--muted)!important}
-body>main a{color:var(--accent-hover)}
-body>main a:hover{color:#FFB0A7}
-body>main table{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
-body>main th{background:#302F43!important;color:#fff!important;border-color:#414054!important}
-body>main td{background:#1B1B25!important;color:#D0CFDA!important;border-color:var(--border)!important}
-body>main tr:nth-child(even) td{background:#20202C!important}
-body>main .callout,body>main .info{
- background:#222238!important;color:#DAD9E8!important;border-right:4px solid var(--purple)!important
-}
-body>main .warning{
- background:#30291F!important;color:#F1DFBF!important;border-right:4px solid var(--amber)!important
-}
-body>main .success{
- background:#1D2A2A!important;color:#D0EEE4!important;border-right:4px solid var(--green)!important
-}
-body>main .tag,body>main .badge{
- background:#302D45!important;color:#E5E3FF!important;border:1px solid #514D70!important
-}
-body>main input,body>main select,body>main textarea{
- background:#171720!important;color:var(--text)!important;border:1px solid #454456!important
-}
-body>main hr{border:0;border-top:1px solid var(--border)!important}
-body>main footer{border-color:var(--border)!important}
-@media(max-width:850px){
- body>main section,body>main .section{border-radius:12px!important}
-}
-@media print{
- html,body{background:#fff!important;color:#222!important}
- body>main section,body>main .section{background:#fff!important;color:#222!important;box-shadow:none!important;border-color:#ddd!important}
- body>main h1,body>main h2,body>main h3,body>main p,body>main li,body>main td{color:#222!important}
-}
-</style>
-<style id="elnus-editorial-sidebar">
-/* Editorial documentation navigation — intentionally distinct from the ELNUS admin UI */
-.proposal-sidebar{background:#13131b!important;border-left:1px solid #292936!important;padding:30px 24px 24px!important;box-shadow:none!important}
-.proposal-brand{gap:0!important;align-items:flex-start!important;padding:2px 0 25px!important;border-bottom:1px solid #292936!important}
-.proposal-brand .brand-mark{display:none!important}
-.proposal-brand b{font-size:19px!important;letter-spacing:1.6px!important;font-weight:800!important;color:#f5f5f7!important}
-.proposal-brand small{font-size:10px!important;letter-spacing:0!important;color:#9292a3!important;margin-top:3px}
-.sidebar-label{font-size:10px!important;letter-spacing:.3px!important;color:#ff9a8f!important;font-weight:700!important;margin:26px 0 12px!important}
-#proposal-toc{display:block!important;border-right:1px solid #343441!important;margin-right:3px!important;padding-right:15px!important;gap:0!important}
-#proposal-toc a{position:relative!important;display:block!important;padding:7px 0!important;margin:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#a6a6b5!important;font-size:11px!important;line-height:1.85!important;transition:color .18s ease!important}
-#proposal-toc a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important}
-#proposal-toc a.active{color:#fff!important;background:transparent!important;box-shadow:none!important;font-weight:700!important}
-#proposal-toc a.active:before{content:"";position:absolute;right:-18px;top:15px;width:5px;height:5px;border-radius:50%;background:#ff7566;box-shadow:0 0 0 4px #ff75661c}
-.sidebar-bottom{margin-top:auto!important;padding-top:22px!important;gap:15px!important;border-top:1px solid #292936!important}
-.sidebar-bottom>a{font-size:11px!important;color:#ff9b90!important;font-weight:600!important}
-.switch-doc{border-top:0!important;padding-top:0!important;gap:9px!important}
-.switch-doc:before{content:"مطالعه اسناد مرتبط";display:block;color:#777789;font-size:9px;font-weight:700;margin-bottom:2px}
-.switch-doc a{display:block!important;color:#b9b9c7!important;font-size:10px!important;padding:2px 0!important}
-.switch-doc a:hover{color:#fff!important}
-@media(max-width:850px){
- .proposal-sidebar{width:290px!important;padding:25px 22px 22px!important;background:#13131b!important;box-shadow:-18px 0 50px #0008!important}
- .proposal-sidebar.open{transform:translateX(0)!important}
-}
-</style>
-</head><body><aside class="proposal-sidebar"><a class="proposal-brand" href="../index.html"><span><b>ELNUS</b><small>إلنوس | کتابخانه پیشنهادهای سازمانی</small></span></a><div class="sidebar-label">فهرست این سند</div><nav id="proposal-toc" aria-label="فهرست مطالب سند"></nav><div class="sidebar-bottom"><a href="../index.html">← بازگشت به معرفی محصول</a><div class="switch-doc"><a href="starter-technical.html">پروپوزال فنی</a><a href="starter-commercial.html">پروپوزال تجاری</a></div></div></aside><div class="proposal-topbar"><span>API Gateway Builder <b>/ Starter</b> <small>/ پروپوزال فنی</small></span><a href="../index.html">صفحه معرفی محصول ↗</a></div>
-<main class="page">
+        :root {
+            --proposal-sidebar: 278px
+        }
 
-<div class="actions"><button onclick="window.print()">چاپ / ذخیره PDF</button></div>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
 
-<header class="top">
- <div class="logo">elnus<span>.</span></div>
- <div class="meta">
-  پیشنهاد اولیه فنی و دامنه همکاری<br>
-  نسخه ۱.۰ | ویژه سازمان درخواست‌کننده
- </div>
-</header>
+        body {
+            background: #111118 !important;
+            color: #f5f5f7 !important;
+            font-family: "Vazirmatn",Tahoma,sans-serif !important
+        }
 
-<section class="hero">
- <div class="eyebrow">ON-PREMISE DEPLOYMENT PROPOSAL</div>
- <h1>پیشنهاد اولیه استقرار پلتفرم Elnus</h1>
- <p>
-  شروع همکاری با نسخه Starter از API Gateway Builder و ایجاد مسیر توسعه تدریجی
-  قابلیت‌ها و محصولات دیجیتال متناسب با نیازهای آتی سازمان.
- </p>
- <div class="tags">
-  <span>On-Premise</span>
-  <span>Starter Package</span>
-  <span>API Gateway Builder</span>
-  <span>Phased Expansion</span>
- </div>
-</section>
+        .proposal-sidebar {
+            position: fixed;
+            inset: 0 0 0 auto;
+            width: var(--proposal-sidebar);
+            height: 100vh;
+            overflow: auto;
+            z-index: 100;
+            background: #15151e;
+            border-left: 1px solid #30303e;
+            padding: 22px 17px;
+            display: flex;
+            flex-direction: column;
+            color: #f5f5f7;
+            font-size: 12px
+        }
 
-<h2>۱. معرفی پیشنهاد</h2>
-<p class="lead">
-  این پیشنهاد با هدف فراهم‌کردن امکان شروع سریع و کنترل‌شده استفاده از پلتفرم
-  Elnus تهیه شده است. رویکرد پیشنهادی، استقرار نسخه پایه و فعال‌سازی قابلیت‌های
-  ضروری در گام نخست و توسعه تدریجی راهکار در مراحل بعدی است.
-</p>
+        .proposal-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 4px 5px 20px;
+            border-bottom: 1px solid #30303e;
+            color: #fff;
+            text-decoration: none
+        }
 
-<div class="callout">
- <strong>رویکرد اصلی همکاری</strong>
- به‌جای استقرار یکباره تمام قابلیت‌های پلتفرم، ابتدا یک دامنه کاربردی مشخص
- با نسخه Starter راه‌اندازی می‌شود. سپس بر اساس نیازهای واقعی، اولویت‌های
- سازمان و برنامه توسعه سرویس‌ها، ماژول‌ها و قابلیت‌های جدید به راهکار اضافه خواهند شد.
-</div>
+        .brand-mark {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            background: linear-gradient(140deg,#ff7566,#d94f68);
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            font-weight: 900
+        }
 
-<h2>۲. اهداف فاز نخست</h2>
-<div class="grid">
- <div class="card">
-  <div class="number">01</div>
-  <h3>شروع با حداقل دامنه موردنیاز</h3>
-  <p>فراهم‌کردن قابلیت‌های ضروری برای آغاز استفاده از API Gateway Builder بدون تحمیل پیچیدگی و هزینه قابلیت‌های غیرضروری.</p>
- </div>
- <div class="card">
-  <div class="number">02</div>
-  <h3>استقرار در زیرساخت سازمان</h3>
-  <p>راه‌اندازی راهکار به‌صورت On-Premise در زیرساخت مورد توافق طرفین.</p>
- </div>
- <div class="card">
-  <div class="number">03</div>
-  <h3>ایجاد بستر توسعه سرویس‌ها</h3>
-  <p>فراهم‌کردن امکان تعریف، مدیریت، آزمایش و انتشار APIها در دامنه توافق‌شده.</p>
- </div>
- <div class="card">
-  <div class="number">04</div>
-  <h3>توسعه مرحله‌ای</h3>
-  <p>امکان افزودن ماژول‌ها، ظرفیت‌ها و قابلیت‌های پیشرفته متناسب با نیازهای آینده سازمان.</p>
- </div>
-</div>
+        .proposal-brand b {
+            display: block;
+            font-size: 14px;
+            letter-spacing: .5px
+        }
 
-<h2>۳. دامنه پیشنهادی نسخه Starter</h2>
-<p>
-  نسخه Starter یک دامنه اجرایی محدود برای آغاز بهره‌برداری از API Gateway Builder است. این دامنه شامل زیرساخت مدیریتی مشترک سازمانی (Enterprise Foundation)، قابلیت‌های پایه API Gateway و Runtime متناسب با نیاز اولیه است. جزئیات فنی هر قابلیت، ظرفیت و محیط‌های مجاز در پیوست فنی و پس از بررسی زیرساخت نهایی می‌شوند.
-</p>
+        .proposal-brand small {
+            display: block;
+            color: #a5a5b5;
+            font-size: 9px
+        }
 
-<div class="table-wrap">
-<table>
- <thead>
-  <tr><th>حوزه</th><th>قابلیت‌های پیشنهادی فاز نخست</th><th>هدف</th></tr>
- </thead>
- <tbody>
-  <tr>
-   <td><strong>Enterprise Foundation</strong></td>
-   <td>قابلیت‌های پایه Account، Workspace، مدیریت اعضا و نقش‌ها، تنظیمات پلتفرم و ثبت فعالیت‌های مدیریتی</td>
-   <td>فراهم‌کردن بستر مشترک مدیریت سازمانی</td>
-  </tr>
-  <tr>
-   <td><strong>API Lifecycle Management</strong></td>
-   <td>تعریف و مدیریت APIها و چرخه پایه انتشار</td>
-   <td>مدیریت ساختار و وضعیت APIها</td>
-  </tr>
-  <tr>
-   <td><strong>Endpoint Designer</strong></td>
-   <td>تعریف Endpointها و تنظیمات پایه آن‌ها</td>
-   <td>ایجاد و پیکربندی مسیرهای API</td>
-  </tr>
-  <tr>
-   <td><strong>API Profiles</strong></td>
-   <td>فعال‌سازی BFF و Third-party Profile در فاز نخست؛ Webhook Profile و قابلیت‌های تکمیلی در صورت نیاز و توافق جداگانه</td>
-   <td>پوشش الگوهای اصلی دسترسی به API</td>
-  </tr>
-  <tr>
-   <td><strong>Authentication & Security</strong></td>
-   <td>سازوکارهای پایه احراز هویت و کنترل دسترسی متناسب با پروفایل‌های فعال</td>
-   <td>مدیریت دسترسی به APIها</td>
-  </tr>
-  <tr>
-   <td><strong>API Access & Policies</strong></td>
-   <td>تعریف دسترسی‌ها و سیاست‌های پایه مصرف API</td>
-   <td>کنترل نحوه استفاده از APIها</td>
-  </tr>
-  <tr>
-   <td><strong>Traffic Management</strong></td>
-   <td>سیاست‌های پایه مدیریت ترافیک و محدودسازی درخواست‌ها</td>
-   <td>کنترل مصرف و ترافیک API</td>
-  </tr>
-  <tr>
-   <td><strong>Testing & Documentation</strong></td>
-   <td>امکانات پایه آزمایش و مستندسازی APIها</td>
-   <td>تسهیل توسعه و ارزیابی API</td>
-  </tr>
-  <tr>
-   <td><strong>Monitoring & Analytics</strong></td>
-   <td>مشاهده وضعیت و شاخص‌های پایه عملکرد و مصرف</td>
-   <td>پایش اولیه سرویس‌ها</td>
-  </tr>
-  <tr>
-   <td><strong>Runtime & Environment</strong></td>
-   <td>زیرساخت اجرایی پایه و محیط‌های مورد توافق فاز نخست</td>
-   <td>اجرای سرویس‌ها و مدیریت محیط‌ها</td>
-  </tr>
- </tbody>
-</table>
-</div>
+        .sidebar-label {
+            color: #858596;
+            font-size: 10px;
+            font-weight: 800;
+            margin: 20px 8px 8px
+        }
 
-<div class="callout amber">
- <strong>مرز دامنه Starter</strong>
- Starter شامل Enterprise Foundation و قابلیت‌های پایه درج‌شده در جدول است. در این دامنه، BFF و Third-party Profile در نظر گرفته شده‌اند. Webhook Profile فقط در صورت نیاز و توافق وارد دامنه می‌شود و با ماژول Webhook Management یکسان نیست.
- <br>
- Merchant Management، ماژول کامل Webhook Management، API Monetization & Billing و قابلیت‌های پیشرفته امنیت، ترافیک، تحلیل و Runtime در دامنه پایه Starter قرار ندارند و می‌توانند در مراحل بعدی اضافه شوند.
- تعداد محیط‌ها، ظرفیت Runtime، توپولوژی استقرار، جزئیات امنیتی و سطح امکانات هر ماژول در پیوست فنی نهایی می‌شوند؛ این پیشنهاد به‌تنهایی تعداد مشخصی از محیط‌ها یا ظرفیت نامحدود را تضمین نمی‌کند.
-</div>
+        #proposal-toc {
+            display: grid;
+            gap: 4px
+        }
 
-<h2>۴. قابلیت‌های قابل توسعه در مراحل بعدی</h2>
-<p>
-  ساختار ماژولار Elnus این امکان را فراهم می‌کند که قابلیت‌های تکمیلی
-  بر اساس اولویت و نیاز سازمان، به‌صورت مرحله‌ای فعال شوند.
-</p>
+            #proposal-toc a {
+                padding: 8px 10px;
+                border-radius: 8px;
+                color: #b9b9c7;
+                text-decoration: none;
+                font-size: 11px;
+                line-height: 1.7
+            }
 
-<div class="grid">
- <div class="card">
-  <h3>Merchant Management</h3>
-  <p>مدیریت ساختار مصرف‌کنندگان تجاری و طرف‌های استفاده‌کننده از APIها.</p>
- </div>
- <div class="card">
-  <h3>Advanced Security</h3>
-  <p>قابلیت‌های پیشرفته‌تر امنیت، احراز هویت و سیاست‌های دسترسی.</p>
- </div>
- <div class="card">
-  <h3>Webhook Management</h3>
-  <p>تعریف، مدیریت و پایش Webhookهای ورودی و خروجی.</p>
- </div>
- <div class="card">
-  <h3>Advanced Traffic Management</h3>
-  <p>سیاست‌های پیشرفته کنترل ترافیک، سهمیه‌بندی و مدیریت مصرف.</p>
- </div>
- <div class="card">
-  <h3>Advanced Monitoring & Analytics</h3>
-  <p>گزارش‌ها و تحلیل‌های پیشرفته عملکرد، مصرف و وضعیت APIها.</p>
- </div>
- <div class="card">
-  <h3>API Monetization & Billing</h3>
-  <p>تعریف مدل‌های تجاری، تعرفه‌گذاری و مدیریت صورتحساب APIها.</p>
- </div>
- <div class="card">
-  <h3>Advanced Runtime</h3>
-  <p>افزایش ظرفیت، محیط‌های بیشتر و الگوهای اجرایی پیشرفته‌تر.</p>
- </div>
- <div class="card">
-  <h3>Additional Elnus Products</h3>
-  <p>افزودن محصولات و قابلیت‌های دیگر پلتفرم بر اساس نیازهای آتی سازمان.</p>
- </div>
-</div>
+                #proposal-toc a:hover, #proposal-toc a.active {
+                    background: #29283b;
+                    color: #fff;
+                    box-shadow: inset -3px 0 #ff7566
+                }
 
-<h2>۵. مدل توسعه مرحله‌ای همکاری</h2>
-<div class="flow">
- <div class="flow-item">
-  <b>مرحله اول</b>
-  <small>استقرار Starter</small>
- </div>
- <div class="flow-arrow">←</div>
- <div class="flow-item">
-  <b>مرحله دوم</b>
-  <small>راه‌اندازی سرویس‌های اولیه</small>
- </div>
- <div class="flow-arrow">←</div>
- <div class="flow-item">
-  <b>مرحله سوم</b>
-  <small>افزودن ماژول‌ها</small>
- </div>
- <div class="flow-arrow">←</div>
- <div class="flow-item">
-  <b>مرحله چهارم</b>
-  <small>توسعه محصولات و ظرفیت</small>
- </div>
-</div>
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 20px;
+            display: grid;
+            gap: 12px
+        }
 
-<div class="phase">
- <div class="phase-head">
-  <div>
-   <div class="phase-label">PHASE 01</div>
-   <h3>استقرار و راه‌اندازی Starter</h3>
-  </div>
-  <span class="badge green">نقطه شروع همکاری</span>
- </div>
- <ul>
-  <li>بررسی و نهایی‌سازی پیش‌نیازهای استقرار.</li>
-  <li>آماده‌سازی و نصب نسخه On-Premise در زیرساخت توافق‌شده.</li>
-  <li>پیکربندی قابلیت‌های پایه و محیط‌های اجرایی مورد توافق.</li>
-  <li>آماده‌سازی راهکار برای تعریف و مدیریت APIهای اولیه.</li>
-  <li>آموزش و انتقال دانش در محدوده توافق‌شده.</li>
- </ul>
-</div>
+            .sidebar-bottom > a {
+                color: #ff9b90;
+                text-decoration: none;
+                font-size: 11px;
+                font-weight: 700
+            }
 
-<div class="phase">
- <div class="phase-head">
-  <div>
-   <div class="phase-label">PHASE 02</div>
-   <h3>بهره‌برداری از سرویس‌های اولیه</h3>
-  </div>
-  <span class="badge">پس از استقرار</span>
- </div>
- <ul>
-  <li>تعریف و پیکربندی APIهای موردنیاز.</li>
-  <li>آزمایش و ارزیابی سرویس‌ها.</li>
-  <li>بررسی الگوی مصرف و نیازهای واقعی بهره‌برداری.</li>
-  <li>شناسایی قابلیت‌های تکمیلی موردنیاز.</li>
- </ul>
-</div>
+        .switch-doc {
+            border-top: 1px solid #30303e;
+            padding-top: 12px;
+            display: grid;
+            gap: 8px
+        }
 
-<div class="phase">
- <div class="phase-head">
-  <div>
-   <div class="phase-label">PHASE 03</div>
-   <h3>افزودن ماژول‌ها و قابلیت‌های تکمیلی</h3>
-  </div>
-  <span class="badge">توسعه متناسب با نیاز</span>
- </div>
- <ul>
-  <li>فعال‌سازی ماژول‌های پیشرفته API Gateway Builder.</li>
-  <li>افزایش ظرفیت و امکانات Runtime در صورت نیاز.</li>
-  <li>افزودن قابلیت‌های مدیریتی، امنیتی و تحلیلی.</li>
-  <li>توسعه یکپارچه‌سازی‌ها و قابلیت‌های اختصاصی مورد توافق.</li>
- </ul>
-</div>
+            .switch-doc a {
+                color: #b9b9c7;
+                font-size: 10px;
+                text-decoration: none
+            }
 
-<div class="phase">
- <div class="phase-head">
-  <div>
-   <div class="phase-label">PHASE 04</div>
-   <h3>گسترش راهکار</h3>
-  </div>
-  <span class="badge">مسیر توسعه بلندمدت</span>
- </div>
- <ul>
-  <li>افزودن محصولات و قابلیت‌های دیگر Elnus.</li>
-  <li>گسترش دامنه سرویس‌های دیجیتال سازمان.</li>
-  <li>افزایش ظرفیت و توسعه محیط‌های اجرایی.</li>
-  <li>بررسی نیازهای جدید سازمان و طراحی مراحل بعدی.</li>
- </ul>
-</div>
+        .proposal-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            margin-right: var(--proposal-sidebar);
+            height: 54px;
+            background: #111118ed;
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid #30303e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            color: #a5a5b5;
+            font-size: 10px
+        }
 
-<h2>۶. مدل استقرار و محدوده بهره‌برداری</h2>
-<div class="section">
- <h3>استقرار On-Premise</h3>
- <p>
-  پلتفرم Elnus در زیرساخت مورد توافق سازمان مستقر خواهد شد.
-  محدوده زیرساخت، منابع سخت‌افزاری و نرم‌افزاری، شبکه، پایگاه داده
-  و محیط‌های اجرایی در مرحله بررسی فنی و طراحی استقرار مشخص می‌شوند.
- </p>
- <h3>دامنه اولیه استفاده</h3>
- <p>
-  این پیشنهاد برای شخصیت حقوقی درخواست‌کننده و دامنه بهره‌برداری مشخص‌شده در قرارداد تنظیم می‌شود. استفاده سایر شرکت‌های زیرمجموعه هلدینگ یا اشخاص حقوقی دیگر، به‌صورت خودکار در این دامنه منظور نمی‌شود و در صورت نیاز، با تعیین شرکت‌های مجاز، مرزبندی داده و دسترسی، معماری استقرار و شرایط تجاری مربوطه بررسی خواهد شد.
- </p>
- <h3>مدیریت و بهره‌برداری</h3>
- <p>
-  نحوه مدیریت پلتفرم، دسترسی کاربران، مسئولیت نگهداری زیرساخت و
-  ارتباط با سامانه‌های سازمانی در مرحله طراحی فنی تعیین خواهد شد.
- </p>
-</div>
+            .proposal-topbar b {
+                color: #fff
+            }
 
-<h2>۷. خدمات قابل ارائه در چارچوب همکاری</h2>
-<div class="table-wrap">
-<table>
- <thead><tr><th>خدمت</th><th>شرح</th></tr></thead>
- <tbody>
-  <tr><td><strong>Installation & Setup</strong></td><td>نصب و راه‌اندازی پلتفرم در زیرساخت مورد توافق.</td></tr>
-  <tr><td><strong>Configuration</strong></td><td>پیکربندی محصولات، ماژول‌ها و محیط‌های اجرایی در دامنه پروژه.</td></tr>
-  <tr><td><strong>Knowledge Transfer</strong></td><td>آموزش و انتقال دانش به تیم‌های فنی و راهبری سازمان.</td></tr>
-  <tr><td><strong>Support & Maintenance</strong></td><td>پشتیبانی و نگهداری بر اساس سطح خدمات توافق‌شده.</td></tr>
-  <tr><td><strong>Professional Services</strong></td><td>خدمات توسعه، یکپارچه‌سازی و سفارشی‌سازی در صورت توافق.</td></tr>
-  <tr><td><strong>Expansion Services</strong></td><td>فعال‌سازی محصولات، ماژول‌ها و ظرفیت‌های جدید در مراحل بعدی.</td></tr>
- </tbody>
-</table>
-</div>
+            .proposal-topbar small {
+                font-size: 10px
+            }
 
-<h2>۸. چارچوب تجاری همکاری</h2>
-<p>
-  جزئیات مالی پس از نهایی‌شدن دامنه فنی و نیازمندی‌های استقرار در پیشنهاد مالی مستقل ارائه خواهد شد. لایسنس محصول، Enterprise Foundation، ظرفیت و تعداد Runtimeها، محیط‌های مجاز، خدمات استقرار و پشتیبانی باید با مرزهای روشن در پیشنهاد مالی تفکیک شوند.
-</p>
-<div class="table-wrap">
-<table>
- <thead><tr><th>ردیف</th><th>موضوع</th><th>مبنای تعیین هزینه</th><th>مبلغ</th></tr></thead>
- <tbody>
-  <tr><td>۱</td><td>لایسنس Starter</td><td>دامنه قابلیت‌ها و مدت اعتبار لایسنس</td><td>—</td></tr>
-  <tr><td>۲</td><td>نصب و راه‌اندازی</td><td>دامنه استقرار و پیچیدگی زیرساخت</td><td>—</td></tr>
-  <tr><td>۳</td><td>Runtime و ظرفیت اجرایی</td><td>ظرفیت و محیط‌های موردنیاز</td><td>—</td></tr>
-  <tr><td>۴</td><td>پشتیبانی و نگهداری</td><td>سطح خدمات و مدت قرارداد</td><td>—</td></tr>
-  <tr><td>۵</td><td>آموزش و انتقال دانش</td><td>دامنه و تعداد جلسات آموزشی</td><td>—</td></tr>
-  <tr><td>۶</td><td>توسعه و یکپارچه‌سازی اختصاصی</td><td>بر اساس نیاز و دامنه پروژه</td><td>—</td></tr>
- </tbody>
-</table>
-</div>
-<p class="note">
-  مبالغ و شرایط پرداخت در این سند تعیین نشده‌اند و در پیشنهاد مالی جداگانه تکمیل خواهند شد.
-</p>
+            .proposal-topbar a {
+                color: #ff9b90;
+                text-decoration: none
+            }
 
-<h2>۹. پیش‌نیازها و مسئولیت‌های طرفین</h2>
-<div class="grid">
- <div class="card">
-  <h3>مسئولیت‌های سازمان</h3>
-  <ul>
-   <li>تعیین نماینده فنی و نماینده کسب‌وکاری.</li>
-   <li>فراهم‌کردن دسترسی‌های موردنیاز به زیرساخت.</li>
-   <li>ارائه اطلاعات فنی سامانه‌های مرتبط.</li>
-   <li>تعیین سرویس‌ها و اولویت‌های فاز نخست.</li>
-   <li>هماهنگی تیم‌های زیرساخت، امنیت و فناوری اطلاعات.</li>
-  </ul>
- </div>
- <div class="card">
-  <h3>مسئولیت‌های Elnus</h3>
-  <ul>
-   <li>بررسی پیش‌نیازها و طراحی دامنه استقرار.</li>
-   <li>ارائه و راه‌اندازی نسخه مورد توافق.</li>
-   <li>پیکربندی قابلیت‌های مشمول فاز نخست.</li>
-   <li>ارائه مستندات و آموزش در محدوده توافق‌شده.</li>
-   <li>ارائه خدمات پشتیبانی طبق توافق طرفین.</li>
-  </ul>
- </div>
-</div>
+        body > main, body > main.page {
+            max-width: none !important;
+            margin: 0 var(--proposal-sidebar) 0 0 !important;
+            padding: 25px clamp(16px,4vw,55px) 65px !important
+        }
 
-<h2>۱۰. گام بعدی همکاری</h2>
-<div class="section">
- <p>برای نهایی‌سازی پیشنهاد فنی و مالی، مراحل زیر پیشنهاد می‌شود:</p>
- <ol>
-  <li>تعیین سرویس یا API اولیه‌ای که قرار است با Starter راه‌اندازی شود.</li>
-  <li>برگزاری جلسه فنی برای بررسی زیرساخت و پیش‌نیازهای استقرار.</li>
-  <li>تعیین دامنه دقیق قابلیت‌های Starter و محیط‌های اجرایی.</li>
-  <li>تدوین برنامه زمان‌بندی و مسئولیت‌های اجرایی.</li>
-  <li>ارائه پیشنهاد مالی و نهایی‌سازی شرایط همکاری.</li>
- </ol>
-</div>
+            body > main .hero {
+                border-radius: 16px
+            }
 
-<div class="callout green">
- <strong>جمع‌بندی</strong>
-  پیشنهاد Elnus، آغاز همکاری با یک نسخه پایه و کاربردی از API Gateway Builder
-  و توسعه تدریجی آن بر اساس نیازهای واقعی سازمان است. این رویکرد امکان
-  شروع کنترل‌شده، تجربه عملی پلتفرم و گسترش مرحله‌ای قابلیت‌ها را فراهم می‌کند.
-</div>
+            body > main h1 {
+                scroll-margin-top: 85px
+            }
 
-<footer class="footer">
- <div><strong>Elnus | Digital Services Platform</strong></div>
- <div>elnus.ir | پیشنهاد اولیه همکاری On-Premise</div>
-</footer>
+            body > main h2 {
+                scroll-margin-top: 85px
+            }
 
-</main>
-<script>
- (function(){
- const sidebar=document.querySelector('.proposal-sidebar');
- const headings=[...document.querySelectorAll('body>main h2,body>main h1:not(.hero h1)')];
- const toc=document.getElementById('proposal-toc');
- headings.forEach((h,i)=>{if(!h.id)h.id='section-'+(i+1);const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent.trim();toc.appendChild(a);});
- const links=[...toc.querySelectorAll('a')];
- const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}),{rootMargin:'-20% 0px -70% 0px'});
- headings.forEach(h=>obs.observe(h));
- const menu=document.createElement('button');menu.className='mobile-toc';menu.textContent='☰ فهرست';menu.type='button';document.querySelector('.proposal-topbar').prepend(menu);
- menu.addEventListener('click',()=>sidebar.classList.toggle('open'));
- document.addEventListener('click',e=>{if(!sidebar.contains(e.target)&&!menu.contains(e.target))sidebar.classList.remove('open')});
- })();
- </script></body></html>
+            body > main section, body > main .section {
+                scroll-margin-top: 85px
+            }
+
+            body > main table {
+                max-width: 100%
+            }
+
+        @media(max-width:850px) {
+            :root {
+                --proposal-sidebar: 0px
+            }
+
+            .proposal-sidebar {
+                transform: translateX(105%);
+                transition: transform .2s
+            }
+
+                .proposal-sidebar.open {
+                    transform: translateX(0)
+                }
+
+            .proposal-topbar {
+                margin-right: 0;
+                padding: 0 16px
+            }
+
+            body > main, body > main.page {
+                margin: 0 !important;
+                padding: 20px 15px 50px !important
+            }
+
+            .proposal-topbar:before {
+                content: "☰";
+                margin-left: 10px;
+                color: #ff9b90
+            }
+
+            .proposal-sidebar {
+                width: 280px
+            }
+        }
+
+        @media print {
+            .proposal-sidebar, .proposal-topbar {
+                display: none !important
+            }
+
+            body > main, body > main.page {
+                margin: 0 !important;
+                padding: 0 !important
+            }
+
+            body {
+                background: #fff !important;
+                color: #222 !important
+            }
+        }
+
+        .mobile-toc {
+            display: none;
+            background: #242333;
+            color: #fff;
+            border: 1px solid #45445a;
+            border-radius: 8px;
+            padding: 5px 9px;
+            font: 10px Vazirmatn;
+            cursor: pointer
+        }
+
+        @media(max-width:850px) {
+            .mobile-toc {
+                display: block
+            }
+
+            .proposal-topbar {
+                justify-content: flex-start;
+                gap: 10px
+            }
+
+                .proposal-topbar > a {
+                    margin-right: auto
+                }
+        }
+    </style>
+    <style id="elnus-unified-dark-theme">
+        /* ELNUS unified proposal theme — overrides legacy light document styles */
+        :root {
+            --bg: #111118;
+            --surface: #1B1B25;
+            --surface-2: #222230;
+            --text: #F5F5F7;
+            --muted: #A5A5B5;
+            --border: #30303E;
+            --accent: #FF7566;
+            --accent-hover: #FF8A7D;
+            --purple: #5B5CE2;
+            --deep: #27264A;
+            --green: #57C7A5;
+            --amber: #E9BD70;
+            color-scheme: dark;
+        }
+
+        html {
+            background: var(--bg) !important;
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            background: var(--bg) !important;
+            color: var(--text) !important;
+            font-family: "Vazirmatn",Tahoma,sans-serif !important
+        }
+
+            body > main, body > main.page {
+                color: var(--text) !important
+            }
+
+                body > main section, body > main .section {
+                    background: var(--surface) !important;
+                    color: var(--text) !important;
+                    border: 1px solid var(--border) !important;
+                    border-radius: 15px !important;
+                    box-shadow: 0 8px 26px #00000018 !important;
+                }
+
+                body > main .hero {
+                    background: linear-gradient(125deg,#1B1B2A 0%,#27264A 58%,#302C50 100%) !important;
+                    color: var(--text) !important;
+                    border: 1px solid #393750 !important;
+                    box-shadow: 0 14px 36px #00000025 !important;
+                }
+
+                    body > main .hero h1, body > main .hero h2, body > main .hero h3 {
+                        color: #fff !important
+                    }
+
+                    body > main .hero p {
+                        color: #D2D1DF !important
+                    }
+
+                body > main h1, body > main h2, body > main h3, body > main h4 {
+                    color: #F5F5F7 !important
+                }
+
+                body > main p, body > main li, body > main label, body > main td {
+                    color: #D0CFDA !important
+                }
+
+                body > main .muted, body > main small, body > main footer {
+                    color: var(--muted) !important
+                }
+
+                body > main a {
+                    color: var(--accent-hover)
+                }
+
+                    body > main a:hover {
+                        color: #FFB0A7
+                    }
+
+                body > main table {
+                    background: var(--surface) !important;
+                    color: var(--text) !important;
+                    border-color: var(--border) !important
+                }
+
+                body > main th {
+                    background: #302F43 !important;
+                    color: #fff !important;
+                    border-color: #414054 !important
+                }
+
+                body > main td {
+                    background: #1B1B25 !important;
+                    color: #D0CFDA !important;
+                    border-color: var(--border) !important
+                }
+
+                body > main tr:nth-child(even) td {
+                    background: #20202C !important
+                }
+
+                body > main .callout, body > main .info {
+                    background: #222238 !important;
+                    color: #DAD9E8 !important;
+                    border-right: 4px solid var(--purple) !important
+                }
+
+                body > main .warning {
+                    background: #30291F !important;
+                    color: #F1DFBF !important;
+                    border-right: 4px solid var(--amber) !important
+                }
+
+                body > main .success {
+                    background: #1D2A2A !important;
+                    color: #D0EEE4 !important;
+                    border-right: 4px solid var(--green) !important
+                }
+
+                body > main .tag, body > main .badge {
+                    background: #302D45 !important;
+                    color: #E5E3FF !important;
+                    border: 1px solid #514D70 !important
+                }
+
+                body > main input, body > main select, body > main textarea {
+                    background: #171720 !important;
+                    color: var(--text) !important;
+                    border: 1px solid #454456 !important
+                }
+
+                body > main hr {
+                    border: 0;
+                    border-top: 1px solid var(--border) !important
+                }
+
+                body > main footer {
+                    border-color: var(--border) !important
+                }
+
+        @media(max-width:850px) {
+            body > main section, body > main .section {
+                border-radius: 12px !important
+            }
+        }
+
+        @media print {
+            html, body {
+                background: #fff !important;
+                color: #222 !important
+            }
+
+                body > main section, body > main .section {
+                    background: #fff !important;
+                    color: #222 !important;
+                    box-shadow: none !important;
+                    border-color: #ddd !important
+                }
+
+                body > main h1, body > main h2, body > main h3, body > main p, body > main li, body > main td {
+                    color: #222 !important
+                }
+        }
+    </style>
+    <style id="elnus-editorial-sidebar">
+        /* Editorial documentation navigation — intentionally distinct from the ELNUS admin UI */
+        .proposal-sidebar {
+            background: #13131b !important;
+            border-left: 1px solid #292936 !important;
+            padding: 30px 24px 24px !important;
+            box-shadow: none !important
+        }
+
+        .proposal-brand {
+            gap: 0 !important;
+            align-items: flex-start !important;
+            padding: 2px 0 25px !important;
+            border-bottom: 1px solid #292936 !important
+        }
+
+            .proposal-brand .brand-mark {
+                display: none !important
+            }
+
+            .proposal-brand b {
+                font-size: 19px !important;
+                letter-spacing: 1.6px !important;
+                font-weight: 800 !important;
+                color: #f5f5f7 !important
+            }
+
+            .proposal-brand small {
+                font-size: 10px !important;
+                letter-spacing: 0 !important;
+                color: #9292a3 !important;
+                margin-top: 3px
+            }
+
+        .sidebar-label {
+            font-size: 10px !important;
+            letter-spacing: .3px !important;
+            color: #ff9a8f !important;
+            font-weight: 700 !important;
+            margin: 26px 0 12px !important
+        }
+
+        #proposal-toc {
+            display: block !important;
+            border-right: 1px solid #343441 !important;
+            margin-right: 3px !important;
+            padding-right: 15px !important;
+            gap: 0 !important
+        }
+
+            #proposal-toc a {
+                position: relative !important;
+                display: block !important;
+                padding: 7px 0 !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                color: #a6a6b5 !important;
+                font-size: 11px !important;
+                line-height: 1.85 !important;
+                transition: color .18s ease !important
+            }
+
+                #proposal-toc a:hover {
+                    color: #fff !important;
+                    background: transparent !important;
+                    box-shadow: none !important
+                }
+
+                #proposal-toc a.active {
+                    color: #fff !important;
+                    background: transparent !important;
+                    box-shadow: none !important;
+                    font-weight: 700 !important
+                }
+
+                    #proposal-toc a.active:before {
+                        content: "";
+                        position: absolute;
+                        right: -18px;
+                        top: 15px;
+                        width: 5px;
+                        height: 5px;
+                        border-radius: 50%;
+                        background: #ff7566;
+                        box-shadow: 0 0 0 4px #ff75661c
+                    }
+
+        .sidebar-bottom {
+            margin-top: auto !important;
+            padding-top: 22px !important;
+            gap: 15px !important;
+            border-top: 1px solid #292936 !important
+        }
+
+            .sidebar-bottom > a {
+                font-size: 11px !important;
+                color: #ff9b90 !important;
+                font-weight: 600 !important
+            }
+
+        .switch-doc {
+            border-top: 0 !important;
+            padding-top: 0 !important;
+            gap: 9px !important
+        }
+
+            .switch-doc:before {
+                content: "مطالعه اسناد مرتبط";
+                display: block;
+                color: #777789;
+                font-size: 9px;
+                font-weight: 700;
+                margin-bottom: 2px
+            }
+
+            .switch-doc a {
+                display: block !important;
+                color: #b9b9c7 !important;
+                font-size: 10px !important;
+                padding: 2px 0 !important
+            }
+
+                .switch-doc a:hover {
+                    color: #fff !important
+                }
+
+        @media(max-width:850px) {
+            .proposal-sidebar {
+                width: 290px !important;
+                padding: 25px 22px 22px !important;
+                background: #13131b !important;
+                box-shadow: -18px 0 50px #0008 !important
+            }
+
+                .proposal-sidebar.open {
+                    transform: translateX(0) !important
+                }
+        }
+    </style>
+</head>
+<body>
+    <aside class="proposal-sidebar"><a class="proposal-brand" href="../index.html"><span><b>ELNUS</b><small>إلنوس | کتابخانه پیشنهادهای سازمانی</small></span></a><div class="sidebar-label">فهرست این سند</div><nav id="proposal-toc" aria-label="فهرست مطالب سند"></nav><div class="sidebar-bottom"><a href="../index.html">← بازگشت به معرفی محصول</a><div class="switch-doc"><a href="starter-technical.html">پروپوزال فنی</a><a href="starter-commercial.html">پروپوزال تجاری</a></div></div></aside><div class="proposal-topbar"><span>API Gateway Builder <b>/ Starter</b> <small>/ پروپوزال فنی</small></span><a href="../index.html">صفحه معرفی محصول ↗</a></div>
+    <main class="page">
+
+        <section class="hero">
+            <div class="eyebrow">ELNUS إلنوس · API GATEWAY BUILDER</div>
+            <h1>پیشنهاد فنی استقرار On-Premise — بسته Starter</h1>
+            <p>
+                شروع همکاری با نسخه Starter و ایجاد مسیر توسعه تدریجی
+                قابلیت‌ها و محصولات دیجیتال متناسب با نیازهای آتی سازمان.
+            </p>
+            <div class="tags">
+                <span>On-Premise</span>
+                <span>Starter Package</span>
+                <span>API Gateway Builder</span>
+                <span>Phased Expansion</span>
+            </div>
+        </section>
+
+        <h2>۱. معرفی پیشنهاد</h2>
+        <p class="lead">
+            این پیشنهاد با هدف فراهم‌کردن امکان شروع سریع و کنترل‌شده استفاده از پلتفرم
+            Elnus تهیه شده است. رویکرد پیشنهادی، استقرار نسخه پایه و فعال‌سازی قابلیت‌های
+            ضروری در گام نخست و توسعه تدریجی راهکار در مراحل بعدی است.
+        </p>
+
+        <div class="callout">
+            <strong>رویکرد اصلی همکاری</strong>
+            به‌جای استقرار یکباره تمام قابلیت‌های پلتفرم، ابتدا یک دامنه کاربردی مشخص
+            با نسخه Starter راه‌اندازی می‌شود. سپس بر اساس نیازهای واقعی، اولویت‌های
+            سازمان و برنامه توسعه سرویس‌ها، ماژول‌ها و قابلیت‌های جدید به راهکار اضافه خواهند شد.
+        </div>
+
+        <h2>۲. اهداف فاز نخست</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="number">01</div>
+                <h3>شروع با حداقل دامنه موردنیاز</h3>
+                <p>فراهم‌کردن قابلیت‌های ضروری برای آغاز استفاده از API Gateway Builder بدون تحمیل پیچیدگی و هزینه قابلیت‌های غیرضروری.</p>
+            </div>
+            <div class="card">
+                <div class="number">02</div>
+                <h3>استقرار در زیرساخت سازمان</h3>
+                <p>راه‌اندازی راهکار به‌صورت On-Premise در زیرساخت مورد توافق طرفین.</p>
+            </div>
+            <div class="card">
+                <div class="number">03</div>
+                <h3>ایجاد بستر توسعه سرویس‌ها</h3>
+                <p>فراهم‌کردن امکان تعریف، مدیریت، آزمایش و انتشار APIها در دامنه توافق‌شده.</p>
+            </div>
+            <div class="card">
+                <div class="number">04</div>
+                <h3>توسعه مرحله‌ای</h3>
+                <p>امکان افزودن ماژول‌ها، ظرفیت‌ها و قابلیت‌های پیشرفته متناسب با نیازهای آینده سازمان.</p>
+            </div>
+        </div>
+
+        <h2>۳. دامنه پیشنهادی نسخه Starter</h2>
+        <p>
+            نسخه Starter یک دامنه اجرایی محدود برای آغاز بهره‌برداری از API Gateway Builder است. این دامنه شامل زیرساخت مدیریتی مشترک سازمانی (Enterprise Foundation)، قابلیت‌های پایه API Gateway و Runtime متناسب با نیاز اولیه است. جزئیات فنی هر قابلیت، ظرفیت و محیط‌های مجاز در پیوست فنی و پس از بررسی زیرساخت نهایی می‌شوند.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>حوزه</th><th>قابلیت‌های پیشنهادی فاز نخست</th><th>هدف</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Enterprise Foundation</strong></td>
+                        <td>قابلیت‌های پایه Account، Workspace، مدیریت اعضا و نقش‌ها، تنظیمات پلتفرم و ثبت فعالیت‌های مدیریتی</td>
+                        <td>فراهم‌کردن بستر مشترک مدیریت سازمانی</td>
+                    </tr>
+                    <tr>
+                        <td><strong>API Lifecycle Management</strong></td>
+                        <td>تعریف و مدیریت APIها و چرخه پایه انتشار</td>
+                        <td>مدیریت ساختار و وضعیت APIها</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Endpoint Designer</strong></td>
+                        <td>تعریف Endpointها و تنظیمات پایه آن‌ها</td>
+                        <td>ایجاد و پیکربندی مسیرهای API</td>
+                    </tr>
+                    <tr>
+                        <td><strong>API Profiles</strong></td>
+                        <td>فعال‌سازی BFF و Third-party Profile در فاز نخست؛ Webhook Profile و قابلیت‌های تکمیلی در صورت نیاز و توافق جداگانه</td>
+                        <td>پوشش الگوهای اصلی دسترسی به API</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Authentication & Security</strong></td>
+                        <td>سازوکارهای پایه احراز هویت و کنترل دسترسی متناسب با پروفایل‌های فعال</td>
+                        <td>مدیریت دسترسی به APIها</td>
+                    </tr>
+                    <tr>
+                        <td><strong>API Access & Policies</strong></td>
+                        <td>تعریف دسترسی‌ها و سیاست‌های پایه مصرف API</td>
+                        <td>کنترل نحوه استفاده از APIها</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Traffic Management</strong></td>
+                        <td>سیاست‌های پایه مدیریت ترافیک و محدودسازی درخواست‌ها</td>
+                        <td>کنترل مصرف و ترافیک API</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Testing & Documentation</strong></td>
+                        <td>امکانات پایه آزمایش و مستندسازی APIها</td>
+                        <td>تسهیل توسعه و ارزیابی API</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Monitoring & Analytics</strong></td>
+                        <td>مشاهده وضعیت و شاخص‌های پایه عملکرد و مصرف</td>
+                        <td>پایش اولیه سرویس‌ها</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Runtime & Environment</strong></td>
+                        <td>زیرساخت اجرایی پایه و محیط‌های مورد توافق فاز نخست</td>
+                        <td>اجرای سرویس‌ها و مدیریت محیط‌ها</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout amber">
+            <strong>مرز دامنه Starter</strong>
+            Starter شامل Enterprise Foundation و قابلیت‌های پایه درج‌شده در جدول است. در این دامنه، BFF و Third-party Profile در نظر گرفته شده‌اند. Webhook Profile فقط در صورت نیاز و توافق وارد دامنه می‌شود و با ماژول Webhook Management یکسان نیست.
+            <br>
+            Merchant Management، ماژول کامل Webhook Management، API Monetization & Billing و قابلیت‌های پیشرفته امنیت، ترافیک، تحلیل و Runtime در دامنه پایه Starter قرار ندارند و می‌توانند در مراحل بعدی اضافه شوند.
+            تعداد محیط‌ها، ظرفیت Runtime، توپولوژی استقرار، جزئیات امنیتی و سطح امکانات هر ماژول در پیوست فنی نهایی می‌شوند؛ این پیشنهاد به‌تنهایی تعداد مشخصی از محیط‌ها یا ظرفیت نامحدود را تضمین نمی‌کند.
+        </div>
+
+        <h2>۴. قابلیت‌های قابل توسعه در مراحل بعدی</h2>
+        <p>
+            ساختار ماژولار Elnus این امکان را فراهم می‌کند که قابلیت‌های تکمیلی
+            بر اساس اولویت و نیاز سازمان، به‌صورت مرحله‌ای فعال شوند.
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Merchant Management</h3>
+                <p>مدیریت ساختار مصرف‌کنندگان تجاری و طرف‌های استفاده‌کننده از APIها.</p>
+            </div>
+            <div class="card">
+                <h3>Advanced Security</h3>
+                <p>قابلیت‌های پیشرفته‌تر امنیت، احراز هویت و سیاست‌های دسترسی.</p>
+            </div>
+            <div class="card">
+                <h3>Webhook Management</h3>
+                <p>تعریف، مدیریت و پایش Webhookهای ورودی و خروجی.</p>
+            </div>
+            <div class="card">
+                <h3>Advanced Traffic Management</h3>
+                <p>سیاست‌های پیشرفته کنترل ترافیک، سهمیه‌بندی و مدیریت مصرف.</p>
+            </div>
+            <div class="card">
+                <h3>Advanced Monitoring & Analytics</h3>
+                <p>گزارش‌ها و تحلیل‌های پیشرفته عملکرد، مصرف و وضعیت APIها.</p>
+            </div>
+            <div class="card">
+                <h3>API Monetization & Billing</h3>
+                <p>تعریف مدل‌های تجاری، تعرفه‌گذاری و مدیریت صورتحساب APIها.</p>
+            </div>
+            <div class="card">
+                <h3>Advanced Runtime</h3>
+                <p>افزایش ظرفیت، محیط‌های بیشتر و الگوهای اجرایی پیشرفته‌تر.</p>
+            </div>
+            <div class="card">
+                <h3>Additional Elnus Products</h3>
+                <p>افزودن محصولات و قابلیت‌های دیگر پلتفرم بر اساس نیازهای آتی سازمان.</p>
+            </div>
+        </div>
+
+        <h2>۵. مدل توسعه مرحله‌ای همکاری</h2>
+        <div class="flow">
+            <div class="flow-item">
+                <b>مرحله اول</b>
+                <small>استقرار Starter</small>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-item">
+                <b>مرحله دوم</b>
+                <small>راه‌اندازی سرویس‌های اولیه</small>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-item">
+                <b>مرحله سوم</b>
+                <small>افزودن ماژول‌ها</small>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-item">
+                <b>مرحله چهارم</b>
+                <small>توسعه محصولات و ظرفیت</small>
+            </div>
+        </div>
+
+        <div class="phase">
+            <div class="phase-head">
+                <div>
+                    <div class="phase-label">PHASE 01</div>
+                    <h3>استقرار و راه‌اندازی Starter</h3>
+                </div>
+                <span class="badge green">نقطه شروع همکاری</span>
+            </div>
+            <ul>
+                <li>بررسی و نهایی‌سازی پیش‌نیازهای استقرار.</li>
+                <li>آماده‌سازی و نصب نسخه On-Premise در زیرساخت توافق‌شده.</li>
+                <li>پیکربندی قابلیت‌های پایه و محیط‌های اجرایی مورد توافق.</li>
+                <li>آماده‌سازی راهکار برای تعریف و مدیریت APIهای اولیه.</li>
+                <li>آموزش و انتقال دانش در محدوده توافق‌شده.</li>
+            </ul>
+        </div>
+
+        <div class="phase">
+            <div class="phase-head">
+                <div>
+                    <div class="phase-label">PHASE 02</div>
+                    <h3>بهره‌برداری از سرویس‌های اولیه</h3>
+                </div>
+                <span class="badge">پس از استقرار</span>
+            </div>
+            <ul>
+                <li>تعریف و پیکربندی APIهای موردنیاز.</li>
+                <li>آزمایش و ارزیابی سرویس‌ها.</li>
+                <li>بررسی الگوی مصرف و نیازهای واقعی بهره‌برداری.</li>
+                <li>شناسایی قابلیت‌های تکمیلی موردنیاز.</li>
+            </ul>
+        </div>
+
+        <div class="phase">
+            <div class="phase-head">
+                <div>
+                    <div class="phase-label">PHASE 03</div>
+                    <h3>افزودن ماژول‌ها و قابلیت‌های تکمیلی</h3>
+                </div>
+                <span class="badge">توسعه متناسب با نیاز</span>
+            </div>
+            <ul>
+                <li>فعال‌سازی ماژول‌های پیشرفته API Gateway Builder.</li>
+                <li>افزایش ظرفیت و امکانات Runtime در صورت نیاز.</li>
+                <li>افزودن قابلیت‌های مدیریتی، امنیتی و تحلیلی.</li>
+                <li>توسعه یکپارچه‌سازی‌ها و قابلیت‌های اختصاصی مورد توافق.</li>
+            </ul>
+        </div>
+
+        <div class="phase">
+            <div class="phase-head">
+                <div>
+                    <div class="phase-label">PHASE 04</div>
+                    <h3>گسترش راهکار</h3>
+                </div>
+                <span class="badge">مسیر توسعه بلندمدت</span>
+            </div>
+            <ul>
+                <li>افزودن محصولات و قابلیت‌های دیگر Elnus.</li>
+                <li>گسترش دامنه سرویس‌های دیجیتال سازمان.</li>
+                <li>افزایش ظرفیت و توسعه محیط‌های اجرایی.</li>
+                <li>بررسی نیازهای جدید سازمان و طراحی مراحل بعدی.</li>
+            </ul>
+        </div>
+
+        <h2>۶. مدل استقرار و محدوده بهره‌برداری</h2>
+        <div class="section">
+            <h3>استقرار On-Premise</h3>
+            <p>
+                پلتفرم Elnus در زیرساخت مورد توافق سازمان مستقر خواهد شد.
+                محدوده زیرساخت، منابع سخت‌افزاری و نرم‌افزاری، شبکه، پایگاه داده
+                و محیط‌های اجرایی در مرحله بررسی فنی و طراحی استقرار مشخص می‌شوند.
+            </p>
+            <h3>دامنه اولیه استفاده</h3>
+            <p>
+                این پیشنهاد برای شخصیت حقوقی درخواست‌کننده و دامنه بهره‌برداری مشخص‌شده در قرارداد تنظیم می‌شود. استفاده سایر شرکت‌های زیرمجموعه هلدینگ یا اشخاص حقوقی دیگر، به‌صورت خودکار در این دامنه منظور نمی‌شود و در صورت نیاز، با تعیین شرکت‌های مجاز، مرزبندی داده و دسترسی، معماری استقرار و شرایط تجاری مربوطه بررسی خواهد شد.
+            </p>
+            <h3>مدیریت و بهره‌برداری</h3>
+            <p>
+                نحوه مدیریت پلتفرم، دسترسی کاربران، مسئولیت نگهداری زیرساخت و
+                ارتباط با سامانه‌های سازمانی در مرحله طراحی فنی تعیین خواهد شد.
+            </p>
+        </div>
+
+        <h2>۷. خدمات قابل ارائه در چارچوب همکاری</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>خدمت</th><th>شرح</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Installation & Setup</strong></td><td>نصب و راه‌اندازی پلتفرم در زیرساخت مورد توافق.</td></tr>
+                    <tr><td><strong>Configuration</strong></td><td>پیکربندی محصولات، ماژول‌ها و محیط‌های اجرایی در دامنه پروژه.</td></tr>
+                    <tr><td><strong>Knowledge Transfer</strong></td><td>آموزش و انتقال دانش به تیم‌های فنی و راهبری سازمان.</td></tr>
+                    <tr><td><strong>Support & Maintenance</strong></td><td>پشتیبانی و نگهداری بر اساس سطح خدمات توافق‌شده.</td></tr>
+                    <tr><td><strong>Professional Services</strong></td><td>خدمات توسعه، یکپارچه‌سازی و سفارشی‌سازی در صورت توافق.</td></tr>
+                    <tr><td><strong>Expansion Services</strong></td><td>فعال‌سازی محصولات، ماژول‌ها و ظرفیت‌های جدید در مراحل بعدی.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>۸. چارچوب تجاری همکاری</h2>
+        <p>
+            جزئیات مالی پس از نهایی‌شدن دامنه فنی و نیازمندی‌های استقرار در پیشنهاد مالی مستقل ارائه خواهد شد. لایسنس محصول، Enterprise Foundation، ظرفیت و تعداد Runtimeها، محیط‌های مجاز، خدمات استقرار و پشتیبانی باید با مرزهای روشن در پیشنهاد مالی تفکیک شوند.
+        </p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ردیف</th><th>موضوع</th><th>مبنای تعیین هزینه</th><th>مبلغ</th></tr></thead>
+                <tbody>
+                    <tr><td>۱</td><td>لایسنس Starter</td><td>دامنه قابلیت‌ها و مدت اعتبار لایسنس</td><td>—</td></tr>
+                    <tr><td>۲</td><td>نصب و راه‌اندازی</td><td>دامنه استقرار و پیچیدگی زیرساخت</td><td>—</td></tr>
+                    <tr><td>۳</td><td>Runtime و ظرفیت اجرایی</td><td>ظرفیت و محیط‌های موردنیاز</td><td>—</td></tr>
+                    <tr><td>۴</td><td>پشتیبانی و نگهداری</td><td>سطح خدمات و مدت قرارداد</td><td>—</td></tr>
+                    <tr><td>۵</td><td>آموزش و انتقال دانش</td><td>دامنه و تعداد جلسات آموزشی</td><td>—</td></tr>
+                    <tr><td>۶</td><td>توسعه و یکپارچه‌سازی اختصاصی</td><td>بر اساس نیاز و دامنه پروژه</td><td>—</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">
+            مبالغ و شرایط پرداخت در این سند تعیین نشده‌اند و در پیشنهاد مالی جداگانه تکمیل خواهند شد.
+        </p>
+
+        <h2>۹. پیش‌نیازها و مسئولیت‌های طرفین</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>مسئولیت‌های سازمان</h3>
+                <ul>
+                    <li>تعیین نماینده فنی و نماینده کسب‌وکاری.</li>
+                    <li>فراهم‌کردن دسترسی‌های موردنیاز به زیرساخت.</li>
+                    <li>ارائه اطلاعات فنی سامانه‌های مرتبط.</li>
+                    <li>تعیین سرویس‌ها و اولویت‌های فاز نخست.</li>
+                    <li>هماهنگی تیم‌های زیرساخت، امنیت و فناوری اطلاعات.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>مسئولیت‌های Elnus</h3>
+                <ul>
+                    <li>بررسی پیش‌نیازها و طراحی دامنه استقرار.</li>
+                    <li>ارائه و راه‌اندازی نسخه مورد توافق.</li>
+                    <li>پیکربندی قابلیت‌های مشمول فاز نخست.</li>
+                    <li>ارائه مستندات و آموزش در محدوده توافق‌شده.</li>
+                    <li>ارائه خدمات پشتیبانی طبق توافق طرفین.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>۱۰. گام بعدی همکاری</h2>
+        <div class="section">
+            <p>برای نهایی‌سازی پیشنهاد فنی و مالی، مراحل زیر پیشنهاد می‌شود:</p>
+            <ol>
+                <li>تعیین سرویس یا API اولیه‌ای که قرار است با Starter راه‌اندازی شود.</li>
+                <li>برگزاری جلسه فنی برای بررسی زیرساخت و پیش‌نیازهای استقرار.</li>
+                <li>تعیین دامنه دقیق قابلیت‌های Starter و محیط‌های اجرایی.</li>
+                <li>تدوین برنامه زمان‌بندی و مسئولیت‌های اجرایی.</li>
+                <li>ارائه پیشنهاد مالی و نهایی‌سازی شرایط همکاری.</li>
+            </ol>
+        </div>
+
+        <div class="callout green">
+            <strong>جمع‌بندی</strong>
+            پیشنهاد Elnus، آغاز همکاری با یک نسخه پایه و کاربردی از API Gateway Builder
+            و توسعه تدریجی آن بر اساس نیازهای واقعی سازمان است. این رویکرد امکان
+            شروع کنترل‌شده، تجربه عملی پلتفرم و گسترش مرحله‌ای قابلیت‌ها را فراهم می‌کند.
+        </div>
+
+        <footer class="footer">
+            <div><strong>Elnus | Digital Services Platform</strong></div>
+            <div>elnus.ir | پیشنهاد اولیه همکاری On-Premise</div>
+        </footer>
+
+    </main>
+    <script>
+        (function () {
+            const sidebar = document.querySelector('.proposal-sidebar');
+            const headings = [...document.querySelectorAll('body>main h2,body>main h1:not(.hero h1)')];
+            const toc = document.getElementById('proposal-toc');
+            headings.forEach((h, i) => { if (!h.id) h.id = 'section-' + (i + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent.trim(); toc.appendChild(a); });
+            const links = [...toc.querySelectorAll('a')];
+            const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id)); }), { rootMargin: '-20% 0px -70% 0px' });
+            headings.forEach(h => obs.observe(h));
+            const menu = document.createElement('button'); menu.className = 'mobile-toc'; menu.textContent = '☰ فهرست'; menu.type = 'button'; document.querySelector('.proposal-topbar').prepend(menu);
+            menu.addEventListener('click', () => sidebar.classList.toggle('open'));
+            document.addEventListener('click', e => { if (!sidebar.contains(e.target) && !menu.contains(e.target)) sidebar.classList.remove('open') });
+        })();
+    </script>
+</body>
+</html>
