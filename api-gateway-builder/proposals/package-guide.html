@@ -23,7 +23,70 @@
  @media(max-width:850px){:root{--proposal-sidebar:0px}.proposal-sidebar{transform:translateX(105%);transition:transform .2s}.proposal-sidebar.open{transform:translateX(0)}.proposal-topbar{margin-right:0;padding:0 16px}body>main,body>main.page{margin:0!important;padding:20px 15px 50px!important}.proposal-topbar:before{content:"☰";margin-left:10px;color:#ff9b90}.proposal-sidebar{width:280px}}
  @media print{.proposal-sidebar,.proposal-topbar{display:none!important}body>main,body>main.page{margin:0!important;padding:0!important}body{background:#fff!important;color:#222!important}}
  
-.mobile-toc{display:none;background:#242333;color:#fff;border:1px solid #45445a;border-radius:8px;padding:5px 9px;font:10px Vazirmatn;cursor:pointer}@media(max-width:850px){.mobile-toc{display:block}.proposal-topbar{justify-content:flex-start;gap:10px}.proposal-topbar>a{margin-right:auto}}</style></head><body><aside class="proposal-sidebar"><a class="proposal-brand" href="/api-gateway-builder/"><span class="brand-mark">e</span><span><b>ELNUS</b><small>إلنوس | پیشنهادهای سازمانی</small></span></a><div class="sidebar-label">ناوبری سند</div><nav id="proposal-toc"></nav><div class="sidebar-bottom"><a href="/api-gateway-builder/">← بازگشت به معرفی محصول</a><div class="switch-doc"><a href="/api-gateway-builder/proposals/راهنمای مقایسه بسته‌ها-technical.html">پروپوزال فنی</a><a href="/api-gateway-builder/proposals/راهنمای مقایسه بسته‌ها-commercial.html">پروپوزال تجاری</a></div></div></aside><div class="proposal-topbar"><span>API Gateway Builder <b>/ راهنمای مقایسه بسته‌ها</b> <small>/ راهنمای مقایسه</small></span><a href="/api-gateway-builder/">صفحه معرفی محصول ↗</a></div><main>
+.mobile-toc{display:none;background:#242333;color:#fff;border:1px solid #45445a;border-radius:8px;padding:5px 9px;font:10px Vazirmatn;cursor:pointer}@media(max-width:850px){.mobile-toc{display:block}.proposal-topbar{justify-content:flex-start;gap:10px}.proposal-topbar>a{margin-right:auto}}</style>
+<style id="elnus-unified-dark-theme">
+/* ELNUS unified proposal theme — overrides legacy light document styles */
+:root{
+ --bg:#111118;--surface:#1B1B25;--surface-2:#222230;--text:#F5F5F7;
+ --muted:#A5A5B5;--border:#30303E;--accent:#FF7566;--accent-hover:#FF8A7D;
+ --purple:#5B5CE2;--deep:#27264A;--green:#57C7A5;--amber:#E9BD70;
+ color-scheme:dark;
+}
+html{background:var(--bg)!important;scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:"Vazirmatn",Tahoma,sans-serif!important}
+body>main,body>main.page{color:var(--text)!important}
+body>main section,body>main .section{
+ background:var(--surface)!important;color:var(--text)!important;
+ border:1px solid var(--border)!important;border-radius:15px!important;
+ box-shadow:0 8px 26px #00000018!important;
+}
+body>main .hero{
+ background:linear-gradient(125deg,#1B1B2A 0%,#27264A 58%,#302C50 100%)!important;
+ color:var(--text)!important;border:1px solid #393750!important;
+ box-shadow:0 14px 36px #00000025!important;
+}
+body>main .hero h1,body>main .hero h2,body>main .hero h3{color:#fff!important}
+body>main .hero p{color:#D2D1DF!important}
+body>main h1,body>main h2,body>main h3,body>main h4{
+ color:#F5F5F7!important
+}
+body>main p,body>main li,body>main label,body>main td{
+ color:#D0CFDA!important
+}
+body>main .muted,body>main small,body>main footer{color:var(--muted)!important}
+body>main a{color:var(--accent-hover)}
+body>main a:hover{color:#FFB0A7}
+body>main table{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+body>main th{background:#302F43!important;color:#fff!important;border-color:#414054!important}
+body>main td{background:#1B1B25!important;color:#D0CFDA!important;border-color:var(--border)!important}
+body>main tr:nth-child(even) td{background:#20202C!important}
+body>main .callout,body>main .info{
+ background:#222238!important;color:#DAD9E8!important;border-right:4px solid var(--purple)!important
+}
+body>main .warning{
+ background:#30291F!important;color:#F1DFBF!important;border-right:4px solid var(--amber)!important
+}
+body>main .success{
+ background:#1D2A2A!important;color:#D0EEE4!important;border-right:4px solid var(--green)!important
+}
+body>main .tag,body>main .badge{
+ background:#302D45!important;color:#E5E3FF!important;border:1px solid #514D70!important
+}
+body>main input,body>main select,body>main textarea{
+ background:#171720!important;color:var(--text)!important;border:1px solid #454456!important
+}
+body>main hr{border:0;border-top:1px solid var(--border)!important}
+body>main footer{border-color:var(--border)!important}
+@media(max-width:850px){
+ body>main section,body>main .section{border-radius:12px!important}
+}
+@media print{
+ html,body{background:#fff!important;color:#222!important}
+ body>main section,body>main .section{background:#fff!important;color:#222!important;box-shadow:none!important;border-color:#ddd!important}
+ body>main h1,body>main h2,body>main h3,body>main p,body>main li,body>main td{color:#222!important}
+}
+</style>
+</head><body><aside class="proposal-sidebar"><a class="proposal-brand" href="/api-gateway-builder/"><span class="brand-mark">e</span><span><b>ELNUS</b><small>إلنوس | پیشنهادهای سازمانی</small></span></a><div class="sidebar-label">ناوبری سند</div><nav id="proposal-toc"></nav><div class="sidebar-bottom"><a href="/api-gateway-builder/">← بازگشت به معرفی محصول</a><div class="switch-doc"><a href="/api-gateway-builder/proposals/راهنمای مقایسه بسته‌ها-technical.html">پروپوزال فنی</a><a href="/api-gateway-builder/proposals/راهنمای مقایسه بسته‌ها-commercial.html">پروپوزال تجاری</a></div></div></aside><div class="proposal-topbar"><span>API Gateway Builder <b>/ راهنمای مقایسه بسته‌ها</b> <small>/ راهنمای مقایسه</small></span><a href="/api-gateway-builder/">صفحه معرفی محصول ↗</a></div><main>
 <header class="hero"><div class="eyebrow">ELNUS إلنوس · API GATEWAY BUILDER</div><h1>راهنمای بسته‌های فروش و استقرار On-Premise</h1><p>راهنمای انتخاب و مقایسه چهار بسته قابل ارائه برای بررسی سازمانی؛ همراه با مسیر دسترسی به پیشنهاد فنی و تجاری هر بسته.</p></header>
 <section><h2>۱. منطق بسته‌بندی</h2><p>API Gateway Builder یک محصول واحد با چهار بسته فروش است. بسته‌ها مسیرهای متفاوتی از نظر عمق قابلیت‌ها، روش‌های اجرای Endpoint و سطح کنترل‌های مدیریتی ارائه می‌کنند. انتخاب بسته به معنی انتخاب محصولی جداگانه نیست و امکان توسعه مرحله‌ای مطابق شرایط لایسنس و سفارش وجود دارد.</p><div class="note"><b>نکته مهم:</b> Starter یک بسته عملیاتی مستقل برای شروع است، نه نسخه آزمایشی یا Demo. هر بسته قابلیت‌های پایه لازم برای ساخت و بهره‌برداری از Endpoint را در سطح تعریف‌شده خود ارائه می‌کند.</div></section>
 <section><h2>۲. مقایسه اصلی بسته‌ها</h2><table><tr><th>موضوع</th><th>Starter</th><th>Basic</th><th>Professional</th><th>Enterprise</th></tr>
