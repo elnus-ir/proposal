@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111118">
+<title>پیشنهاد آشنایی با API Gateway Builder | ELNUS إلنوس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111118;--panel:#1b1b25;--panel2:#222230;--line:#30303e;--text:#f5f5f7;--muted:#a5a5b5;--accent:#ff7566;--accent2:#ff8a7d;--purple:#5b5ce2;--deep:#27264a;--green:#57c7a5;--gold:#e9bd70;--sidebar:286px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}button{font:inherit}
+.layout{min-height:100vh}.sidebar{position:fixed;inset:0 0 0 auto;width:var(--sidebar);background:#15151e;border-left:1px solid var(--line);padding:25px 18px 22px;display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 8px 24px;border-bottom:1px solid var(--line)}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,var(--accent),#d94f68);display:grid;place-items:center;color:#fff;font-size:23px;font-weight:900;box-shadow:0 8px 25px #ff756622}.brand-name{font-weight:900;letter-spacing:.5px;font-size:16px;direction:ltr;text-align:right}.brand-name small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0}
+.side-label{font-size:10px;color:#777789;font-weight:800;margin:23px 10px 9px;letter-spacing:.5px}.side-nav{display:grid;gap:4px}.side-nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:#b9b9c7;font-size:12px;transition:.2s}.side-nav a:hover,.side-nav a.active{background:#29283b;color:#fff}.side-nav a.active{box-shadow:inset -3px 0 var(--accent)}.nav-icon{width:23px;height:23px;border-radius:7px;background:#282837;display:grid;place-items:center;font-size:11px;color:var(--accent2);flex:none}.side-bottom{margin-top:auto;padding:17px 9px 0}.side-note{background:#20202c;border:1px solid #343443;border-radius:13px;padding:13px;color:var(--muted);font-size:10px}.side-note b{display:block;color:#fff;font-size:11px;margin-bottom:4px}
+.main{margin-right:var(--sidebar);min-width:0}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;position:sticky;top:0;background:#111118ed;backdrop-filter:blur(14px);z-index:30}.crumb{font-size:11px;color:var(--muted)}.crumb b{color:#fff}.top-actions{display:flex;gap:9px;align-items:center}.top-tag{border:1px solid var(--line);border-radius:30px;padding:5px 11px;color:#c5c5d0;font-size:10px}.menu-btn{display:none;border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:9px;padding:7px 11px}
+.hero{padding:68px 7.5% 62px;background:radial-gradient(ellipse at 12% 20%,#5b5ce22c,transparent 36%),radial-gradient(ellipse at 88% 90%,#ff75661a,transparent 32%),linear-gradient(125deg,#171725,#1d1c30 60%,#22213a);border-bottom:1px solid #343347;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff0d;border-radius:50%;left:-150px;top:-210px;box-shadow:0 0 0 42px #ffffff05,0 0 0 85px #ffffff03;pointer-events:none}.hero-inner{max-width:1050px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ffb1a7;font-size:11px;font-weight:800}.eyebrow:before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 5px #ff756622}.hero h1{font-size:clamp(28px,4vw,47px);line-height:1.55;margin:14px 0 13px;font-weight:900;max-width:900px}.hero h1 span{color:var(--accent2)}.hero p{max-width:790px;color:#c3c2d2;font-size:14px;margin:0}.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.hero-pills span{font-size:10px;color:#e5e4ef;border:1px solid #ffffff22;background:#ffffff09;padding:6px 12px;border-radius:30px}.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid #ffffff1a;color:#aaa9ba;font-size:10px}.hero-meta b{display:block;color:#fff;font-size:12px}
+.content{max-width:1160px;margin:auto;padding:0 5.5% 80px}.section{padding:62px 0 0;scroll-margin-top:85px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:23px}.kicker{color:var(--accent2);font-size:10px;font-weight:800}.section h2{font-size:25px;line-height:1.55;margin:3px 0 6px;font-weight:900}.section-lead{font-size:12px;color:var(--muted);max-width:760px;margin:0}.section-index{font-size:43px;line-height:1;color:#ffffff0b;font-weight:900}
+.grid{display:grid;gap:13px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.card h3{font-size:13px;margin:0 0 7px;color:#fff}.card p{font-size:11px;color:var(--muted);margin:0}.card ul{margin:8px 0 0;padding-right:17px;color:var(--muted);font-size:10px}.card li{padding:2px 0}.card-icon{width:34px;height:34px;border-radius:10px;background:#302d45;color:var(--accent2);display:grid;place-items:center;font-size:15px;margin-bottom:12px}.card.accent{background:linear-gradient(145deg,#29233a,#242333);border-color:#51405a}
+.callout{border-right:3px solid var(--accent);background:#2a222b;border-radius:11px;padding:14px 17px;color:#d9cbd0;font-size:11px;margin-top:15px}.callout b{color:#ffb2a7}.callout.info{border-color:var(--purple);background:#222238}.callout.success{border-color:var(--green);background:#1d2a2a}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.step{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-height:145px}.step-no{width:27px;height:27px;border-radius:8px;background:#302d45;color:var(--accent2);display:grid;place-items:center;font-size:11px;font-weight:900;margin-bottom:10px}.step b{display:block;font-size:11px;margin-bottom:5px}.step p{font-size:10px;color:var(--muted);margin:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:760px;font-size:10px}th{background:#29283a;color:#fff;text-align:right;padding:13px 14px;font-weight:800}td{padding:12px 14px;border-top:1px solid var(--line);color:#c4c3d0;vertical-align:top}td:first-child{color:#fff;font-weight:700;width:190px}.yes{color:var(--green);font-weight:800}.partial{color:var(--gold);font-weight:800}.no{color:#777789}
+.package-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.package{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column}.package.featured{border-color:#7167ce;background:linear-gradient(160deg,#292744,#1d1c2a)}.package .tier{font-size:10px;color:var(--accent2);font-weight:800}.package h3{font-size:19px;margin:3px 0 8px}.package p{font-size:10px;color:var(--muted);margin:0 0 12px;min-height:56px}.package ul{padding-right:16px;margin:0 0 15px;color:#c2c1ce;font-size:10px}.package li{padding:3px 0}.package a{margin-top:auto;color:#ff9b90;font-size:10px;font-weight:800}
+.doc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.doc{display:flex;align-items:center;gap:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:.2s}.doc:hover{border-color:#625da8;transform:translateY(-2px)}.doc-ico{width:35px;height:35px;border-radius:10px;background:#2c2a43;color:#b8b2ff;display:grid;place-items:center;flex:none}.doc-text{min-width:0;flex:1}.doc-text b{display:block;font-size:11px}.doc-text small{display:block;color:var(--muted);font-size:9px}.doc-arrow{color:var(--accent2);font-size:16px}
+.architecture{display:grid;gap:8px;max-width:850px;margin:auto}.layer{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.layer .n{width:29px;height:29px;border-radius:9px;background:#302d45;color:var(--accent2);display:grid;place-items:center;font-size:11px;font-weight:900;flex:none}.layer b{display:block;font-size:11px}.layer small{display:block;color:var(--muted);font-size:9px}.layer.emphasis{border-color:#625da8;background:#24233a}.layer.security{background:#242333;border-color:#514c70}.layer-arrow{text-align:center;color:#7774c9;font-size:17px;line-height:1}
+.footer{border-top:1px solid var(--line);padding:26px 5.5%;display:flex;justify-content:space-between;gap:15px;color:#777789;font-size:9px}.footer b{color:#d5d4df}
+.backtop{position:fixed;left:25px;bottom:22px;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#252435;color:#fff;z-index:20;cursor:pointer}
+.overlay{display:none}
+@media(max-width:1050px){:root{--sidebar:255px}.topbar{padding:0 25px}.hero{padding-right:6%;padding-left:6%}.steps{grid-template-columns:repeat(3,1fr)}.package-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){:root{--sidebar:285px}.sidebar{transform:translateX(105%);transition:transform .25s ease;box-shadow:-20px 0 50px #0006}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:40}.main{margin-right:0}.menu-btn{display:block}.topbar{height:58px;padding:0 17px}.hero{padding:47px 22px 40px}.hero h1{font-size:29px}.hero p{font-size:12px}.content{padding:0 20px 55px}.section{padding-top:45px}.section-head{align-items:flex-start}.section-index{display:none}.section h2{font-size:21px}.grid.two,.grid.three,.grid.four{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.package-grid,.doc-list{grid-template-columns:1fr}.package p{min-height:0}.footer{padding:20px;flex-direction:column}.top-tag{display:none}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.hero-meta{gap:15px}.hero h1{font-size:25px}}
+@media print{body{background:#fff;color:#222}.sidebar,.topbar,.backtop,.overlay{display:none!important}.main{margin:0}.hero{background:#242344!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:25px}.content{max-width:none;padding:0 20px}.section{padding-top:25px;break-inside:avoid}.card,.step,.package,.layer,.doc{break-inside:avoid;background:#f7f7fa!important;color:#222;border-color:#ddd}.card p,.package p,.package ul,.step p,td{color:#444}.section h2,.card h3,.package h3,.step b{color:#222}.table-wrap{overflow:visible}table{min-width:0;font-size:8px}.footer{color:#555}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">e</div><div class="brand-name">ELNUS<small>إلنوس | پلتفرم خدمات دیجیتال</small></div></div>
+ <div class="side-label">راهنمای مطالعه</div>
+ <nav class="side-nav" aria-label="فهرست مطالب">
+  <a class="active" href="#overview"><span class="nav-icon">⌂</span>معرفی و چشم‌انداز</a>
+  <a href="#capabilities"><span class="nav-icon">◇</span>قابلیت‌های محصول</a>
+  <a href="#architecture"><span class="nav-icon">▤</span>معماری و استقرار</a>
+  <a href="#packages"><span class="nav-icon">▦</span>بسته‌های محصول</a>
+  <a href="#comparison"><span class="nav-icon">≡</span>مقایسه بسته‌ها</a>
+  <a href="#security"><span class="nav-icon">◈</span>امنیت و کنترل دسترسی</a>
+  <a href="#delivery"><span class="nav-icon">⇢</span>روش اجرا و تحویل</a>
+  <a href="#commercial"><span class="nav-icon">◫</span>چارچوب تجاری</a>
+  <a href="#documents"><span class="nav-icon">▧</span>پروپوزال‌ها و اسناد</a>
+  <a href="#next"><span class="nav-icon">✓</span>گام‌های بعدی</a>
+ </nav>
+ <div class="side-bottom"><div class="side-note"><b>درباره این صفحه</b>این صفحه برای آشنایی اولیه با API Gateway Builder و چارچوب استقرار سازمانی تهیه شده است. جزئیات نهایی پس از جلسه شناخت نیازمندی‌ها مشخص می‌شود.</div></div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<div class="main">
+ <div class="topbar"><div class="crumb">پیشنهادهای سازمانی <span> / </span> <b>API Gateway Builder</b></div><div class="top-actions"><span class="top-tag">نسخه معرفی اولیه</span><button class="menu-btn" id="menuBtn" aria-label="باز کردن فهرست">☰ فهرست</button></div></div>
+ <header class="hero" id="overview"><div class="hero-inner">
+  <div class="eyebrow">معرفی محصول و چارچوب همکاری سازمانی</div>
+  <h1>مدیریت، انتشار و حاکمیت APIها<br><span>در یک بستر یکپارچه و توسعه‌پذیر</span></h1>
+  <p>API Gateway Builder از ELNUS إلنوس بستری برای طراحی و مدیریت APIها، اتصال سامانه‌ها، کنترل دسترسی مصرف‌کنندگان و مدیریت چرخه عمر سرویس‌هاست. این راهکار می‌تواند در زیرساخت اختصاصی سازمان مستقر شود و متناسب با معماری، الزامات امنیتی و اولویت‌های عملیاتی آن توسعه یابد.</p>
+  <div class="hero-pills"><span>API Lifecycle Management</span><span>Endpoint Designer</span><span>Authentication & Security</span><span>Traffic Management</span><span>On-Premise Deployment</span></div>
+  <div class="hero-meta"><div><b>استقرار</b>زیرساخت اختصاصی سازمان</div><div><b>مدل ارائه</b>بسته‌ای و ماژولار</div><div><b>رویکرد اجرا</b>مرحله‌ای و توسعه‌پذیر</div><div><b>مخاطب</b>تیم‌های کسب‌وکار، فناوری و امنیت</div></div>
+ </div></header>
+ <main class="content">
+  <section class="section" id="capabilities">
+   <div class="section-head"><div><div class="kicker">01 / PRODUCT CAPABILITIES</div><h2>چه مسائلی را پوشش می‌دهد؟</h2><p class="section-lead">راهکار، لایه‌ای مدیریتی برای طراحی، انتشار، حفاظت و پایش APIها فراهم می‌کند تا سازمان بتواند سرویس‌های داخلی و بیرونی را با کنترل و دید متمرکزتری ارائه کند.</p></div><div class="section-index">01</div></div>
+   <div class="grid three">
+    <article class="card"><div class="card-icon">⌘</div><h3>طراحی و مدیریت Endpoint</h3><p>تعریف APIها، ورودی و خروجی، پارامترها، پاسخ‌ها و تنظیمات اجرایی در محیط طراحی متمرکز.</p></article>
+    <article class="card"><div class="card-icon">⇄</div><h3>اتصال به منابع و سامانه‌ها</h3><p>اجرای API بر پایه اشیای داده، Query، سرویس REST بیرونی یا روش‌های توسعه‌یافته متناسب با بسته.</p></article>
+    <article class="card"><div class="card-icon">♙</div><h3>احراز هویت و دسترسی</h3><p>پروفایل‌های دسترسی متناسب با نوع مصرف‌کننده، مدیریت اعتبارنامه و اعمال سیاست‌های دسترسی.</p></article>
+    <article class="card"><div class="card-icon">◷</div><h3>مدیریت ترافیک</h3><p>سیاست‌های کنترل ترافیک و مصرف API برای مدیریت رفتار درخواست‌ها و حفاظت از سرویس‌ها.</p></article>
+    <article class="card"><div class="card-icon">⌁</div><h3>مدیریت Webhook</h3><p>تعریف و مدیریت رویدادها و ارتباطات مبتنی بر Webhook با کنترل‌های امنیتی متناسب با طرح انتخابی.</p></article>
+    <article class="card"><div class="card-icon">▥</div><h3>پایش و تحلیل</h3><p>مشاهده وضعیت و شاخص‌های استفاده از APIها برای پشتیبانی از عملیات و تصمیم‌گیری مدیریتی.</p></article>
+   </div>
+   <div class="callout info"><b>نکته:</b> دامنه دقیق قابلیت‌های قابل ارائه به هر سازمان به بسته انتخابی، ماژول‌های فعال و نیازمندی‌های تأییدشده وابسته است. جزئیات در پروپوزال فنی هر بسته آمده است.</div>
+  </section>
+  <section class="section" id="architecture">
+   <div class="section-head"><div><div class="kicker">02 / DEPLOYMENT ARCHITECTURE</div><h2>معماری و استقرار On-Premise</h2><p class="section-lead">در مدل On-Premise، اجزای توافق‌شده راهکار در زیرساخت تحت مدیریت سازمان نصب و پیکربندی می‌شوند. معماری نهایی بر اساس وضعیت شبکه، امنیت، ظرفیت و الزامات دسترس‌پذیری طراحی خواهد شد.</p></div><div class="section-index">02</div></div>
+   <div class="architecture">
+    <div class="layer"><span class="n">۱</span><div><b>مصرف‌کنندگان API</b><small>سامانه‌های داخلی، کانال‌های دیجیتال، شرکای تجاری و برنامه‌های کاربردی مجاز</small></div></div>
+    <div class="layer-arrow">↓</div>
+    <div class="layer emphasis"><span class="n">۲</span><div><b>لایه مدیریت و دسترسی API</b><small>تعریف API، احراز هویت، کنترل دسترسی، سیاست‌های ترافیک و مدیریت مصرف‌کنندگان</small></div></div>
+    <div class="layer-arrow">↓</div>
+    <div class="layer"><span class="n">۳</span><div><b>لایه اجرای API و اتصال</b><small>پردازش درخواست‌ها و ارتباط کنترل‌شده با منابع داده و سرویس‌های سازمان</small></div></div>
+    <div class="layer-arrow">↓</div>
+    <div class="layer"><span class="n">۴</span><div><b>سامانه‌ها و منابع سازمان</b><small>سامانه‌های مبدأ، پایگاه‌های داده و سرویس‌های داخلی مورد تأیید سازمان</small></div></div>
+    <div class="layer security"><span class="n">✓</span><div><b>کنترل‌های امنیتی و عملیاتی در سراسر لایه‌ها</b><small>شبکه، مدیریت Secret و Credential، ثبت رویداد، پشتیبان‌گیری و پایش مطابق طراحی مصوب</small></div></div>
+   </div>
+   <div class="grid two" style="margin-top:14px">
+    <article class="card"><h3>استقرار متناسب با زیرساخت</h3><p>پیش‌نیازهای سخت‌افزاری و نرم‌افزاری، شبکه، دسترسی‌ها و ظرفیت پس از Discovery و بررسی محیط سازمان تعیین می‌شوند.</p></article>
+    <article class="card"><h3>آمادگی برای تداوم خدمت</h3><p>گزینه‌های High Availability و Disaster Recovery بر اساس نیازمندی، زیرساخت قابل تأمین و طراحی مورد توافق بررسی می‌شوند.</p></article>
+   </div>
+  </section>
+  <section class="section" id="packages">
+   <div class="section-head"><div><div class="kicker">03 / PRODUCT PACKAGES</div><h2>چهار بسته برای دامنه‌های متفاوت</h2><p class="section-lead">بسته‌ها مسیرهای متفاوتی برای انتخاب دامنه قابلیت‌ها و سطح مدیریت فراهم می‌کنند. انتخاب نهایی می‌تواند پس از بررسی سناریوهای مصرف و اولویت‌های سازمان انجام شود.</p></div><div class="section-index">03</div></div>
+   <div class="package-grid">
+    <article class="package"><span class="tier">ENTRY PACKAGE</span><h3>Starter</h3><p>شروع مدیریت‌شده APIها با قابلیت‌های پایه طراحی و انتشار.</p><ul><li>قابلیت‌های اصلی مدیریت API</li><li>روش‌های اجرای پایه</li><li>کنترل دسترسی و پایش پایه</li></ul><a href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Starter/Elnus_API_Gateway_Builder_Starter_OnPremise_Technical_Proposal_FA.html">مشاهده پروپوزال فنی ←</a></article>
+    <article class="package"><span class="tier">CORE PACKAGE</span><h3>Basic</h3><p>گسترش دامنه اتصال و اجرای API برای سناریوهای متنوع‌تر.</p><ul><li>تمام قابلیت‌های Starter</li><li>اجرای API از طریق REST بیرونی</li><li>دامنه توسعه‌یافته‌تر مدیریت API</li></ul><a href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Basic/Elnus_API_Gateway_Builder_Basic_OnPremise_Technical_Proposal_FA.html">مشاهده پروپوزال فنی ←</a></article>
+    <article class="package featured"><span class="tier">ADVANCED PACKAGE</span><h3>Professional</h3><p>قابلیت‌های پیشرفته‌تر برای مدیریت و اجرای سناریوهای پیچیده.</p><ul><li>تمام قابلیت‌های Basic</li><li>Workflow و Custom Handler</li><li>امکانات پیشرفته‌تر مدیریت و تحلیل</li></ul><a href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Professional/Elnus_API_Gateway_Builder_Professional_OnPremise_Technical_Proposal_FA.html">مشاهده پروپوزال فنی ←</a></article>
+    <article class="package"><span class="tier">ORGANIZATION PACKAGE</span><h3>Enterprise</h3><p>دامنه جامع‌تر برای نیازهای سازمانی و سناریوهای اختصاصی.</p><ul><li>قابلیت‌های کامل محصول</li><li>پشتیبانی از نیازهای سازمانی خاص</li><li>امکان تعریف دامنه خدمات اختصاصی</li></ul><a href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Enterprise/Elnus_API_Gateway_Builder_Enterprise_OnPremise_Technical_Proposal_FA.html">مشاهده پروپوزال فنی ←</a></article>
+   </div>
+  </section>
+  <section class="section" id="comparison">
+   <div class="section-head"><div><div class="kicker">04 / PACKAGE COMPARISON</div><h2>مقایسه سطح قابلیت‌ها</h2><p class="section-lead">جدول زیر نمایی خلاصه برای مقایسه اولیه است. جزئیات دقیق دامنه هر قابلیت در پروپوزال فنی همان بسته تشریح شده است.</p></div><div class="section-index">04</div></div>
+   <div class="table-wrap"><table>
+    <thead><tr><th>قابلیت</th><th>Starter</th><th>Basic</th><th>Professional</th><th>Enterprise</th></tr></thead>
+    <tbody>
+     <tr><td>مدیریت API و Endpoint</td><td class="yes">پایه</td><td class="yes">گسترش‌یافته</td><td class="yes">پیشرفته</td><td class="yes">جامع</td></tr>
+     <tr><td>Database Object</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+     <tr><td>Query Builder</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+     <tr><td>External REST API</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+     <tr><td>Workflow و Custom Handler</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+     <tr><td>کنترل دسترسی و امنیت</td><td class="yes">پایه</td><td class="yes">گسترش‌یافته</td><td class="yes">پیشرفته</td><td class="yes">جامع</td></tr>
+     <tr><td>پایش و گزارش‌گیری</td><td class="yes">پایه</td><td class="yes">گسترش‌یافته</td><td class="yes">پیشرفته</td><td class="yes">جامع</td></tr>
+     <tr><td>نیازمندی‌های اختصاصی سازمان</td><td class="no">—</td><td class="no">—</td><td class="partial">در چارچوب امکانات</td><td class="yes">قابل تعریف</td></tr>
+    </tbody>
+   </table></div>
+   <div class="callout"><b>راهنمای انتخاب:</b> Starter یک بسته قابل استفاده برای شروع است، نه نسخه آزمایشی. بسته مناسب بر اساس روش‌های اجرای موردنیاز، پیچیدگی اتصال‌ها، سطح حاکمیت و دامنه عملیاتی سازمان تعیین می‌شود.</div>
+  </section>
+  <section class="section" id="security">
+   <div class="section-head"><div><div class="kicker">05 / SECURITY & GOVERNANCE</div><h2>امنیت، دسترسی و حاکمیت API</h2><p class="section-lead">مدیریت API در سازمان صرفاً انتشار Endpoint نیست؛ چرخه دسترسی، هویت مصرف‌کننده، سیاست‌های استفاده و قابلیت ردیابی نیز باید در طراحی لحاظ شوند.</p></div><div class="section-index">05</div></div>
+   <div class="grid two">
+    <article class="card"><div class="card-icon">♙</div><h3>پروفایل‌های دسترسی</h3><p>پشتیبانی از الگوهای دسترسی متناسب با نوع مصرف‌کننده، از جمله سناریوهای BFF، مصرف‌کنندگان ثالث و ارتباطات مبتنی بر Webhook.</p></article>
+    <article class="card"><div class="card-icon">⌑</div><h3>مدیریت Credential</h3><p>تعریف و مدیریت اعتبارنامه‌ها و تنظیمات دسترسی برای برنامه‌ها و مصرف‌کنندگان مجاز، مطابق الگوی امنیتی انتخاب‌شده.</p></article>
+    <article class="card"><div class="card-icon">◈</div><h3>سیاست‌های دسترسی و ترافیک</h3><p>اعمال سیاست‌های دسترسی و کنترل مصرف API برای کاهش ریسک استفاده غیرمجاز و مدیریت رفتار درخواست‌ها.</p></article>
+    <article class="card"><div class="card-icon">▤</div><h3>ردیابی و ممیزی</h3><p>ثبت رویدادها و اطلاعات عملیاتی موردنیاز برای بررسی رخدادها و پشتیبانی از فرایندهای نظارتی سازمان، در محدوده امکانات بسته.</p></article>
+   </div>
+   <div class="callout info"><b>تطبیق با الزامات سازمان:</b> سیاست‌های امنیتی، استانداردهای رمزنگاری، تفکیک شبکه، نگهداری لاگ، مدیریت کلید و الزامات ممیزی باید در جلسه فنی دریافت و در طراحی اختصاصی مستند شوند. این معرفی اولیه به‌منزله ادعای اخذ گواهی یا تأییدیه امنیتی خاص نیست.</div>
+  </section>
+  <section class="section" id="delivery">
+   <div class="section-head"><div><div class="kicker">06 / IMPLEMENTATION & DELIVERY</div><h2>رویکرد پیشنهادی اجرا</h2><p class="section-lead">استقرار سازمانی در چند مرحله و با نقاط کنترل مشخص انجام می‌شود. توالی و مدت هر مرحله پس از شناخت دامنه و آمادگی زیرساخت تعیین خواهد شد.</p></div><div class="section-index">06</div></div>
+   <div class="steps">
+    <div class="step"><div class="step-no">۱</div><b>شناخت نیازمندی‌ها</b><p>بررسی سناریوها، ذی‌نفعان، APIها، امنیت، ظرفیت و زیرساخت.</p></div>
+    <div class="step"><div class="step-no">۲</div><b>طراحی راهکار</b><p>تعیین بسته، ماژول‌ها، معماری استقرار و دامنه یکپارچه‌سازی.</p></div>
+    <div class="step"><div class="step-no">۳</div><b>آماده‌سازی و نصب</b><p>بررسی پیش‌نیازها، آماده‌سازی محیط و نصب اجزای توافق‌شده.</p></div>
+    <div class="step"><div class="step-no">۴</div><b>آزمون و پذیرش</b><p>اجرای آزمون‌های توافق‌شده، رفع موارد و ثبت نتایج پذیرش.</p></div>
+    <div class="step"><div class="step-no">۵</div><b>راه‌اندازی و تحویل</b><p>انتقال به بهره‌برداری، آموزش و تحویل مستندات عملیاتی.</p></div>
+   </div>
+   <div class="callout success"><b>اجرای مرحله‌ای:</b> می‌توان کار را با دامنه‌ای محدود و اولویت‌دار آغاز کرد و پس از تثبیت بهره‌برداری، APIها، ماژول‌ها یا محیط‌های بیشتری را به راهکار افزود.</div>
+  </section>
+  <section class="section" id="commercial">
+   <div class="section-head"><div><div class="kicker">07 / COMMERCIAL FRAMEWORK</div><h2>چارچوب تجاری و مدل همکاری</h2><p class="section-lead">ساختار تجاری به‌صورت شفاف و متناسب با دامنه واقعی پروژه تنظیم می‌شود؛ جزئیات مالی و شرایط قراردادی در پیشنهاد اختصاصی ارائه خواهد شد.</p></div><div class="section-index">07</div></div>
+   <div class="grid three">
+    <article class="card"><div class="card-icon">▣</div><h3>مجوز محصول و ماژول‌ها</h3><p>انتخاب بسته و ماژول‌های موردنیاز بر اساس قابلیت‌ها و دامنه استفاده توافق‌شده.</p></article>
+    <article class="card"><div class="card-icon">⚙</div><h3>استقرار و راه‌اندازی</h3><p>هزینه خدمات نصب، پیکربندی و آماده‌سازی محیط بر اساس معماری و شرایط زیرساخت.</p></article>
+    <article class="card"><div class="card-icon">◷</div><h3>Runtime و ظرفیت</h3><p>بررسی نیاز ظرفیت اجرایی و منابع موردنیاز در طراحی فنی و تجاری اختصاصی.</p></article>
+    <article class="card"><div class="card-icon">♧</div><h3>پشتیبانی و نگهداری</h3><p>سطح خدمات، ساعات پاسخ‌گویی و شرایط پشتیبانی بر اساس توافق طرفین تعیین می‌شود.</p></article>
+    <article class="card"><div class="card-icon">⌘</div><h3>خدمات تخصصی</h3><p>تحلیل، معماری، یکپارچه‌سازی، انتقال و آموزش در صورت نیاز و با دامنه مشخص.</p></article>
+    <article class="card"><div class="card-icon">＋</div><h3>توسعه دامنه در آینده</h3><p>امکان افزودن ماژول‌ها و ظرفیت‌های جدید مطابق نیاز و فرایند تغییرات توافق‌شده.</p></article>
+   </div>
+   <div class="callout info"><b>قیمت‌گذاری:</b> مبلغ نهایی در این مرحله درج نشده است؛ زیرا انتخاب بسته به‌تنهایی برای برآورد دقیق کافی نیست. قیمت و شرایط مالی پس از جلسه شناخت نیازمندی‌ها، تثبیت دامنه استقرار، ظرفیت، یکپارچه‌سازی و سطح خدمات ارائه خواهد شد.</div>
+  </section>
+  <section class="section" id="documents">
+   <div class="section-head"><div><div class="kicker">08 / PROPOSAL DOCUMENTS</div><h2>مطالعه پروپوزال‌های تفصیلی</h2><p class="section-lead">برای بررسی عمیق‌تر، پروپوزال فنی و تجاری هر بسته از لینک‌های زیر در دسترس است. پیشنهاد می‌شود ابتدا راهنمای مقایسه و سپس اسناد بسته‌های موردنظر مطالعه شوند.</p></div><div class="section-index">08</div></div>
+   <div class="doc-list">
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/README_FA.html" target="_blank" rel="noopener"><span class="doc-ico">≡</span><span class="doc-text"><b>راهنمای مقایسه بسته‌ها</b><small>مقایسه دامنه و تفاوت چهار بسته</small></span><span class="doc-arrow">←</span></a>
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/General/Elnus_API_Gateway_Builder_Catalog_FA.html" target="_blank" rel="noopener"><span class="doc-ico">▤</span><span class="doc-text"><b>کاتالوگ محصول</b><small>معرفی قابلیت‌ها و ساختار کلی</small></span><span class="doc-arrow">←</span></a>
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Starter/Elnus_API_Gateway_Builder_Starter_OnPremise_Technical_Proposal_FA.html" target="_blank" rel="noopener"><span class="doc-ico">T</span><span class="doc-text"><b>پروپوزال فنی Starter</b><small>دامنه فنی بسته Starter</small></span><span class="doc-arrow">←</span></a>
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Starter/Elnus_API_Gateway_Builder_Starter_OnPremise_Commercial_Proposal_FA.html" target="_blank" rel="noopener"><span class="doc-ico">C</span><span class="doc-text"><b>پروپوزال تجاری Starter</b><small>چارچوب تجاری بسته Starter</small></span><span class="doc-arrow">←</span></a>
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Basic/Elnus_API_Gateway_Builder_Basic_OnPremise_Technical_Proposal_FA.html" target="_blank" rel="noopener"><span class="doc-ico">T</span><span class="doc-text"><b>پروپوزال فنی Basic</b><small>دامنه فنی بسته Basic</small></span><span class="doc-arrow">←</span></a>
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Basic/Elnus_API_Gateway_Builder_Basic_OnPremise_Commercial_Proposal_FA.html" target="_blank" rel="noopener"><span class="doc-ico">C</span><span class="doc-text"><b>پروپوزال تجاری Basic</b><small>چارچوب تجاری بسته Basic</small></span><span class="doc-arrow">←</span></a>
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Professional/Elnus_API_Gateway_Builder_Professional_OnPremise_Technical_Proposal_FA.html" target="_blank" rel="noopener"><span class="doc-ico">T</span><span class="doc-text"><b>پروپوزال فنی Professional</b><small>دامنه فنی بسته Professional</small></span><span class="doc-arrow">←</span></a>
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Professional/Elnus_API_Gateway_Builder_Professional_OnPremise_Commercial_Proposal_FA.html" target="_blank" rel="noopener"><span class="doc-ico">C</span><span class="doc-text"><b>پروپوزال تجاری Professional</b><small>چارچوب تجاری بسته Professional</small></span><span class="doc-arrow">←</span></a>
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Enterprise/Elnus_API_Gateway_Builder_Enterprise_OnPremise_Technical_Proposal_FA.html" target="_blank" rel="noopener"><span class="doc-ico">T</span><span class="doc-text"><b>پروپوزال فنی Enterprise</b><small>دامنه فنی بسته Enterprise</small></span><span class="doc-arrow">←</span></a>
+    <a class="doc" href="https://github.com/elnus-ir/documents/blob/develop/Sales/Products/API-Gateway-Builder/Packages/Enterprise/Elnus_API_Gateway_Builder_Enterprise_OnPremise_Commercial_Proposal_FA.html" target="_blank" rel="noopener"><span class="doc-ico">C</span><span class="doc-text"><b>پروپوزال تجاری Enterprise</b><small>چارچوب تجاری بسته Enterprise</small></span><span class="doc-arrow">←</span></a>
+   </div>
+   <div class="callout"><b>اسناد تکمیلی استقرار:</b> مستندات معماری استقرار، پیش‌نیاز زیرساخت، شبکه و امنیت، HA/DR، پیاده‌سازی، پذیرش و عملیات در جلسات فنی و متناسب با موضوع موردنیاز بررسی خواهند شد.</div>
+  </section>
+  <section class="section" id="next">
+   <div class="section-head"><div><div class="kicker">09 / NEXT STEPS</div><h2>از مطالعه اولیه تا پیشنهاد اختصاصی</h2><p class="section-lead">این صفحه و پروپوزال‌های پیوست برای آشنایی اولیه هستند. پس از مطالعه، جلسه مشترک به شناخت دقیق‌تر نیازها و تهیه پیشنهاد متناسب با سازمان منتهی می‌شود.</p></div><div class="section-index">09</div></div>
+   <div class="steps">
+    <div class="step"><div class="step-no">۱</div><b>مطالعه اسناد</b><p>آشنایی با محصول، بسته‌ها و چارچوب همکاری.</p></div>
+    <div class="step"><div class="step-no">۲</div><b>جلسه معرفی و پرسش‌وپاسخ</b><p>بررسی ابهام‌ها و سناریوهای موردنظر سازمان.</p></div>
+    <div class="step"><div class="step-no">۳</div><b>جلسه شناخت نیازمندی‌ها</b><p>دریافت اطلاعات فنی، عملیاتی، امنیتی و تجاری.</p></div>
+    <div class="step"><div class="step-no">۴</div><b>تدوین راهکار اختصاصی</b><p>تعیین دامنه، معماری، بسته، خدمات و هزینه‌ها.</p></div>
+    <div class="step"><div class="step-no">۵</div><b>بررسی و نهایی‌سازی</b><p>مذاکره، توافق بر جزئیات و آماده‌سازی اسناد نهایی.</p></div>
+   </div>
+   <div class="callout success"><b>خروجی مرحله بعد:</b> پروپوزال فنی و تجاری اختصاصی مبتنی بر اطلاعات و نیازمندی‌های تأییدشده سازمان؛ شامل دامنه راهکار، معماری استقرار، پیش‌نیازها، برنامه اجرا، معیارهای پذیرش و شرایط مالی و پشتیبانی.</div>
+  </section>
+ </main>
+ <footer class="footer"><span><b>ELNUS إلنوس</b> — پلتفرم ایجاد، اتصال و مدیریت خدمات دیجیتال</span><span>سند معرفی اولیه | جزئیات نهایی منوط به بررسی و توافق طرفین است.</span></footer>
+</div>
+</div>
+<button class="backtop" id="backtop" title="بازگشت به بالا">↑</button>
+<script>
+const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay'),menuBtn=document.getElementById('menuBtn');
+function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show')}
+menuBtn.addEventListener('click',()=>{sidebar.classList.add('open');overlay.classList.add('show')});
+overlay.addEventListener('click',closeMenu);
+document.querySelectorAll('.side-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.side-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');closeMenu()}));
+const sections=[...document.querySelectorAll('main section[id]')];
+const links=[...document.querySelectorAll('.side-nav a')];
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}})},{rootMargin:'-25% 0px -65% 0px'});
+sections.forEach(section=>observer.observe(section));
+document.getElementById('backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
