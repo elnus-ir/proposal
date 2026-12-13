@@ -34,6 +34,28 @@
 @media print{body{background:#fff;color:#222}.sidebar,.topbar,.backtop,.overlay{display:none!important}.main{margin:0}.hero{background:#242344!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:25px}.content{max-width:none;padding:0 20px}.section{padding-top:25px;break-inside:avoid}.card,.step,.package,.layer,.doc{break-inside:avoid;background:#f7f7fa!important;color:#222;border-color:#ddd}.card p,.package p,.package ul,.step p,td{color:#444}.section h2,.card h3,.package h3,.step b{color:#222}.table-wrap{overflow:visible}table{min-width:0;font-size:8px}.footer{color:#555}}
 
 /* Integrated product catalog styles */
+/* Compact, expandable product-module cards */
+#modules .module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+#modules .module-card{min-width:0;background:linear-gradient(145deg,#1d1d29,#191922);border:1px solid #30303e;border-radius:13px;overflow:hidden;transition:border-color .18s ease,background .18s ease}
+#modules .module-card[open]{border-color:#5b5688;background:#20202d}
+#modules .module-card summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:66px;padding:12px 13px;cursor:pointer}
+#modules .module-card summary::-webkit-details-marker{display:none}
+#modules .module-card summary:after{content:"＋";color:#ff9b90;font-size:16px;margin-right:auto;flex:none}
+#modules .module-card[open] summary:after{content:"−"}
+#modules .module-number{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:8px;background:#302d45;color:#ff9b90;font-size:10px;font-weight:900}
+#modules .module-title{font-size:11px;line-height:1.6;font-weight:800;color:#f5f5f7;min-width:0}
+#modules .module-hint{font-size:9px;color:#9292a3;white-space:nowrap}
+#modules .module-body{border-top:1px solid #30303e;padding:12px 14px 14px;color:#c4c3d0;font-size:10px;line-height:1.85}
+#modules .module-body p{margin:0 0 7px;color:#c7c6d2;font-size:10px}
+#modules .module-body ul{margin:0;padding-right:16px;color:#aeadbd;font-size:10px}
+#modules .module-body li{padding:1px 0}
+#modules .profile-mini-grid{display:grid;grid-template-columns:1fr;gap:7px}
+#modules .profile-mini-grid>div{padding:8px 9px;border:1px solid #353447;border-radius:8px;background:#1a1a25}
+#modules .profile-mini-grid b{display:block;color:#ffb0a6;font-size:10px;margin-bottom:2px}
+#modules .profile-mini-grid span{display:block;color:#aaa9b8;font-size:9px;line-height:1.7}
+@media(max-width:900px){#modules .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#modules .module-grid{grid-template-columns:1fr}}
+
 #modules>h3,#modules h3{color:#fff}#modules ul{margin:8px 0 18px;padding-right:22px;color:#c4c3d0;font-size:11px}#modules li{padding:3px 0}
 #modules .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#modules .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}#modules .card p{color:var(--muted);font-size:11px}
 #module-package-matrix table,#detailed-matrices table{min-width:760px}#module-package-matrix .muted{color:var(--muted);font-size:10px;margin-top:12px}
@@ -136,117 +158,21 @@
   </section>
 
   <section class="section" id="modules">
-   <div class="section-head"><div><div class="kicker">04 / PRODUCT MODULES</div><h2>۱۲ ماژول اصلی محصول</h2><p class="section-lead">در این بخش، مسئولیت و دامنه هر ماژول به‌صورت روشن معرفی شده است. سطح ارائه هر قابلیت در ماتریس‌های مقایسه بسته‌ها مشخص می‌شود.</p></div><div class="section-index">04</div></div>
-   
-<h2>۳. قابلیت‌ها و ماژول‌های محصول</h2>
-
-<h3>۳.۱. API Lifecycle Management</h3>
-<ul>
-<li>ایجاد و مدیریت APIها.</li>
-<li>ویرایش و انتشار API.</li>
-<li>مدیریت نسخه‌های مختلف.</li>
-<li>مدیریت وضعیت و چرخه عمر API.</li>
-</ul>
-
-<h3>۳.۲. Endpoint Designer</h3>
-<ul>
-<li>تعریف Endpoint و Route.</li>
-<li>تعیین HTTP Method.</li>
-<li>تعریف ورودی‌ها و خروجی‌ها.</li>
-<li>مدیریت ساختار Request و Response.</li>
-<li>پیکربندی منطق پردازش و مدیریت خطا.</li>
-<li>روش‌های اجرای Endpoint بر اساس سطح بسته: Database Object و Query Builder در Starter؛ افزودن External REST API در Basic؛ و فعال‌شدن Workflow و Custom Handler از Professional.</li>
-</ul>
-
-<h3>۳.۳. API Profiles</h3>
-<div class="grid">
-<div class="card">
-<h3>BFF Profile</h3>
-<p>ارائه APIهای متناسب با اپلیکیشن‌ها و تجربه کاربری، همراه با سازوکارهای احراز هویت کاربران.</p>
-</div>
-<div class="card">
-<h3>Third-party Profile</h3>
-<p>ارائه API به سامانه‌ها، شرکا و مصرف‌کنندگان بیرونی با استفاده از کلیدهای دسترسی و سیاست‌های اختصاصی.</p>
-</div>
-<div class="card">
-<h3>Webhook Profile</h3>
-<p>تعریف الگوی تعامل رویدادمحور برای سناریوهای Webhook ورودی و خروجی. این Profile به‌تنهایی به معنای فعال‌بودن ماژول کامل Webhook Management نیست.</p>
-</div>
-</div>
-
-<h3>۳.۴. Authentication & Security</h3>
-<ul>
-<li>احراز هویت مبتنی بر API Key.</li>
-<li>پشتیبانی از JWT و Bearer Token.</li>
-<li>مدیریت سیاست‌های امنیتی.</li>
-<li>قابلیت استفاده از سازوکارهای پیشرفته احراز هویت و امضای درخواست.</li>
-</ul>
-
-<h3>۳.۵. Merchant Management</h3>
-<p>مدیریت سازمان‌های مصرف‌کننده API و کنترل دسترسی آن‌ها به API Productهای ارائه‌شده توسط سازمان‌های دیگر. در این مدل، یک سازمان می‌تواند به‌عنوان مصرف‌کننده API از خدمات سازمان ارائه‌دهنده استفاده کند؛ چه خود نیز از مشتریان پلتفرم ELNUS إلنوس باشد و چه صرفاً مصرف‌کننده APIهای آن سازمان باشد.</p>
-<ul>
-<li>ثبت و مدیریت پروفایل Merchant و وضعیت دسترسی او.</li>
-<li>اعطای دسترسی به API Product توسط Provider و تعیین APIهای مجاز در همان مرحله.</li>
-<li>تعریف تنظیمات اختصاصی محصول و API برای هر Merchant، از جمله تعرفه و سیاست‌های مصرف در محدوده مجاز Provider.</li>
-<li>ارائه Merchant Panel برای مشاهده محصولات و دسترسی‌ها، مدیریت سامانه‌های مصرف‌کننده، اشتراک‌های کاربردی، اعتبار و گزارش مصرف.</li>
-<li>تفکیک APIهای مجاز بین سامانه‌های مختلف متعلق به Merchant و مدیریت Credential مستقل برای هر سامانه.</li>
-<li>پایش و گزارش‌گیری مصرف به تفکیک Merchant، سامانه مصرف‌کننده، محصول و API.</li>
-</ul>
-<p class="muted">Merchant Product Access در سطح سازمان ایجاد می‌شود؛ مدیریت سامانه‌های مصرف‌کننده و اتصال آن‌ها به محصولات در Merchant Panel انجام می‌شود. جزئیات مدل مفهومی در سند داخلی Merchant Management ثبت شده است.</p>
-
-<h3>۳.۶. API Access & Policies</h3>
-<ul>
-<li>مدیریت مجوز دسترسی به APIها.</li>
-<li>تعریف سیاست‌های دسترسی.</li>
-<li>کنترل دسترسی بر اساس مصرف‌کننده و شرایط تعریف‌شده.</li>
-</ul>
-
-<h3>۳.۷. Traffic Management</h3>
-<ul>
-<li>کنترل نرخ درخواست‌ها (Rate Limiting).</li>
-<li>تعریف سهمیه مصرف (Quota).</li>
-<li>مدیریت محدودیت ترافیک و Throttling.</li>
-</ul>
-
-<h3>۳.۸. Webhook Management</h3>
-<ul>
-<li>مدیریت Webhookهای ورودی و خروجی.</li>
-<li>مدیریت Subscriptionها.</li>
-<li>مدیریت تلاش مجدد ارسال پیام (Retry).</li>
-<li>پشتیبانی از امضای پیام و کنترل صحت آن.</li>
-</ul>
-
-<h3>۳.۹. API Testing & Documentation</h3>
-<ul>
-<li>تست Endpointها.</li>
-<li>بررسی Request و Response.</li>
-<li>مستندسازی APIها.</li>
-<li>امکان تست API در محیط‌های مختلف.</li>
-</ul>
-
-<h3>۳.۱۰. Monitoring & Analytics</h3>
-<ul>
-<li>مشاهده Log و سوابق درخواست‌ها.</li>
-<li>بررسی شاخص‌های عملکردی API.</li>
-<li>پایش وضعیت سرویس‌ها.</li>
-<li>داشبوردها و گزارش‌های تحلیلی.</li>
-</ul>
-
-<h3>۳.۱۱. Runtime & Environment Management</h3>
-<ul>
-<li>مدیریت محیط‌های اجرایی.</li>
-<li>تخصیص منابع اجرایی به Applicationها.</li>
-<li>مدیریت ظرفیت و منابع موردنیاز اجرای APIها.</li>
-</ul>
-
-<h3>۳.۱۲. API Monetization & Billing</h3>
-<ul>
-<li>تعریف تعرفه و مدل قیمت‌گذاری API.</li>
-<li>اندازه‌گیری و محاسبه مصرف.</li>
-<li>مدیریت صورتحساب و تراکنش‌ها.</li>
-<li>گزارش درآمد و تسویه.</li>
-</ul>
-
+   <div class="section-head"><div><div class="kicker">04 / PRODUCT MODULES</div><h2>۱۲ ماژول اصلی محصول</h2><p class="section-lead">برای مرور سریع، ماژول‌ها در قالب کارت‌های فشرده دسته‌بندی شده‌اند. برای مشاهده شرح و قابلیت‌های هر ماژول، کارت مربوط را باز کنید؛ سطح ارائه قابلیت‌ها در ماتریس‌های مقایسه مشخص شده است.</p></div><div class="section-index">04</div></div>
+   <div class="module-grid">
+    <details class="module-card"><summary><span class="module-number">01</span><span class="module-title">API Lifecycle Management</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>مدیریت چرخه عمر API از ایجاد تا انتشار و نگهداری نسخه‌ها.</p><ul><li>ایجاد و مدیریت APIها.</li><li>ویرایش و انتشار API.</li><li>مدیریت نسخه‌های مختلف.</li><li>مدیریت وضعیت و چرخه عمر API.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">02</span><span class="module-title">Endpoint Designer</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>طراحی Endpointها، ساختار تبادل داده و منطق اجرای درخواست.</p><ul><li>تعریف Endpoint و Route و تعیین HTTP Method.</li><li>تعریف ورودی‌ها، خروجی‌ها و ساختار Request و Response.</li><li>پیکربندی منطق پردازش و مدیریت خطا.</li><li>روش‌های اجرا: Database Object و Query Builder در Starter؛ External REST API از Basic؛ Workflow و Custom Handler از Professional.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">03</span><span class="module-title">API Profiles</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>الگوهای ارائه API متناسب با نوع مصرف‌کننده و شیوه تعامل.</p><div class="profile-mini-grid"><div><b>BFF Profile</b><span>APIهای متناسب با اپلیکیشن‌ها و تجربه کاربری، همراه با سازوکارهای احراز هویت کاربران.</span></div><div><b>Third-party Profile</b><span>ارائه API به سامانه‌ها، شرکا و مصرف‌کنندگان بیرونی با کلیدهای دسترسی و سیاست‌های اختصاصی.</span></div><div><b>Webhook Profile</b><span>الگوی تعامل رویدادمحور برای Webhook ورودی و خروجی؛ فعال‌بودن این Profile به‌تنهایی به معنای فعال‌بودن ماژول Webhook Management نیست.</span></div></div></div></details>
+    <details class="module-card"><summary><span class="module-number">04</span><span class="module-title">Authentication &amp; Security</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>تأمین سازوکارهای احراز هویت، اعتبارسنجی و حفاظت از APIها.</p><ul><li>احراز هویت مبتنی بر API Key.</li><li>پشتیبانی از JWT و Bearer Token.</li><li>مدیریت سیاست‌های امنیتی.</li><li>سازوکارهای پیشرفته احراز هویت و امضای درخواست.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">05</span><span class="module-title">Merchant Management</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>مدیریت سازمان‌های مصرف‌کننده API و کنترل دسترسی آن‌ها به API Productهای ارائه‌شده توسط سازمان‌های دیگر؛ چه خود مشتری ELNUS إلنوس باشند و چه صرفاً مصرف‌کننده APIهای سازمان ارائه‌دهنده.</p><ul><li>ثبت و مدیریت پروفایل Merchant و وضعیت دسترسی.</li><li>اعطای دسترسی به API Product توسط Provider و تعیین APIهای مجاز.</li><li>تنظیم تعرفه و سیاست مصرف برای هر Merchant در محدوده مجاز Provider.</li><li>Merchant Panel برای مدیریت محصولات، دسترسی‌ها، سامانه‌های مصرف‌کننده، اعتبار و گزارش مصرف.</li><li>تفکیک APIهای مجاز میان سامانه‌های Merchant و تعریف Credential مستقل برای هر سامانه.</li><li>پایش مصرف به تفکیک Merchant، سامانه مصرف‌کننده، محصول و API.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">06</span><span class="module-title">API Access &amp; Policies</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>تعریف و اعمال قواعد مجوزدهی و کنترل دسترسی به APIها.</p><ul><li>مدیریت مجوز دسترسی به APIها.</li><li>تعریف سیاست‌های دسترسی.</li><li>کنترل دسترسی بر اساس مصرف‌کننده و شرایط تعریف‌شده.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">07</span><span class="module-title">Traffic Management</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>کنترل حجم، نرخ و الگوی ترافیک ورودی به APIها.</p><ul><li>کنترل نرخ درخواست‌ها (Rate Limiting).</li><li>تعریف سهمیه مصرف (Quota).</li><li>مدیریت محدودیت ترافیک و Throttling.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">08</span><span class="module-title">Webhook Management</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>مدیریت چرخه دریافت و ارسال رویدادها میان سامانه‌ها.</p><ul><li>مدیریت Webhookهای ورودی و خروجی.</li><li>مدیریت Subscriptionها.</li><li>مدیریت تلاش مجدد ارسال پیام (Retry).</li><li>پشتیبانی از امضای پیام و کنترل صحت آن.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">09</span><span class="module-title">API Testing &amp; Documentation</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>تسهیل آزمون APIها و تهیه مستندات فنی موردنیاز مصرف‌کنندگان.</p><ul><li>تست Endpointها و بررسی Request و Response.</li><li>مستندسازی APIها.</li><li>امکان تست API در محیط‌های مختلف.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">10</span><span class="module-title">Monitoring &amp; Analytics</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>پایش سلامت، عملکرد و الگوی مصرف APIها و سرویس‌ها.</p><ul><li>مشاهده Log و سوابق درخواست‌ها.</li><li>بررسی شاخص‌های عملکردی API.</li><li>پایش وضعیت سرویس‌ها.</li><li>داشبوردها و گزارش‌های تحلیلی.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">11</span><span class="module-title">Runtime &amp; Environment Management</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>مدیریت محیط‌ها و ظرفیت منابع موردنیاز برای اجرای APIها.</p><ul><li>مدیریت محیط‌های اجرایی.</li><li>تخصیص منابع اجرایی به Applicationها.</li><li>مدیریت ظرفیت و منابع موردنیاز اجرای APIها.</li></ul></div></details>
+    <details class="module-card"><summary><span class="module-number">12</span><span class="module-title">API Monetization &amp; Billing</span><span class="module-hint">جزئیات</span></summary><div class="module-body"><p>اندازه‌گیری مصرف و پشتیبانی از مدل‌های قیمت‌گذاری و صورتحساب API.</p><ul><li>تعریف تعرفه و مدل قیمت‌گذاری API.</li><li>اندازه‌گیری و محاسبه مصرف.</li><li>مدیریت صورتحساب و تراکنش‌ها.</li><li>گزارش درآمد و تسویه.</li></ul></div></details>
+   </div>
   </section>
   <section class="section" id="module-package-matrix">
    <div class="section-head"><div><div class="kicker">05 / MODULE PACKAGE MATRIX</div><h2>مقایسه سطح ماژول‌ها در چهار بسته</h2><p class="section-lead">این جدول نمای کلی سطح ارائه هر ماژول را در Starter، Basic، Professional و Enterprise نشان می‌دهد.</p></div><div class="section-index">05</div></div>
