@@ -1161,7 +1161,7 @@
             <strong>مرز دامنه Starter</strong>
             Starter شامل Enterprise Foundation و قابلیت‌های پایه درج‌شده در جدول است. در این دامنه، BFF و Third-party Profile در نظر گرفته شده‌اند. Webhook Profile فقط در صورت نیاز و توافق وارد دامنه می‌شود و با ماژول Webhook Management یکسان نیست.
             <br>
-            Merchant Management، ماژول کامل Webhook Management، API Monetization & Billing و قابلیت‌های پیشرفته امنیت، ترافیک، تحلیل و Runtime در دامنه پایه Starter قرار ندارند و می‌توانند در مراحل بعدی اضافه شوند.
+            Merchant Management و API Product Management &amp; Catalog در دامنه پایه Starter نیستند و به‌صورت افزونه مستقل در این بسته فعال نمی‌شوند؛ استفاده از این دو ماژول مستلزم ارتقا به Professional است. سایر قابلیت‌های تکمیلی نیز مطابق بسته مقصد و دامنه توافق‌شده بررسی می‌شوند.
             تعداد محیط‌ها، ظرفیت Runtime، توپولوژی استقرار، جزئیات امنیتی و سطح امکانات هر ماژول در پیوست فنی نهایی می‌شوند؛ این پیشنهاد به‌تنهایی تعداد مشخصی از محیط‌ها یا ظرفیت نامحدود را تضمین نمی‌کند.
         </div>
 
@@ -1406,12 +1406,19 @@
             شروع کنترل‌شده، تجربه عملی پلتفرم و گسترش مرحله‌ای قابلیت‌ها را فراهم می‌کند.
         </div>
 
-        <footer class="footer">
+        <section id="api-publication-consumption-model">
+<h2>مدل انتشار و مصرف API در بسته Starter</h2>
+<p>در Starter، قابلیت <strong>API Publication</strong> از طریق API Lifecycle Management وجود دارد؛ بنابراین سازمان می‌تواند API را تعریف، پیکربندی، نسخه‌بندی و در Gateway منتشر کند.</p>
+<p>مصرف API از طریق Applicationهای تعریف‌شده در همان Workspace انجام می‌شود. هر Application دارای هویت و Credential مستقل است و مجوز فراخوانی APIها از طریق سیاست‌های امنیتی و دسترسی Gateway کنترل می‌شود. این مدل برای مصرف داخلی سازمان یا اتصال مستقیم سامانه‌ها و مصرف‌کنندگان مشخص مناسب است و به ایجاد پروفایل Merchant یا فرآیند Merchant Product Access نیاز ندارد.</p>
+<p>Starter شامل API Product Management &amp; Catalog و Merchant Management نیست؛ بنابراین ایجاد کاتالوگ محصولات، انتشار API Product برای عرضه سازمانی و مدیریت Merchantهای مستقل در این بسته ارائه نمی‌شود. این قابلیت‌ها از Professional آغاز می‌شوند.</p>
+</section>
+<footer class="footer">
             <div><strong>Elnus | Digital Services Platform</strong></div>
             <div>elnus.ir | پیشنهاد اولیه همکاری On-Premise</div>
         </footer>
 
-    </main>
+    
+</main>
     <script>
         (function () {
             const sidebar = document.querySelector('.proposal-sidebar');
