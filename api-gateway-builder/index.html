@@ -283,7 +283,23 @@
    </div>
    <div class="callout success"><b>خروجی مرحله بعد:</b> پروپوزال فنی و تجاری اختصاصی مبتنی بر اطلاعات و نیازمندی‌های تأییدشده سازمان؛ شامل دامنه راهکار، معماری استقرار، پیش‌نیازها، برنامه اجرا، معیارهای پذیرش و شرایط مالی و پشتیبانی.</div>
   </section>
- </main>
+ <section id="api-publication-consumption-model">
+<h2>تفکیک انتشار API و مدل مصرف در بسته‌های مختلف</h2>
+<p><strong>انتشار API (API Publication)</strong> به معنی ایجاد، پیکربندی، نسخه‌بندی و فعال‌سازی API در API Gateway است. این قابلیت از طریق API Lifecycle Management ارائه می‌شود و در هر چهار بسته Starter، Basic، Professional و Enterprise وجود دارد.</p>
+<p>در بسته‌های <strong>Starter و Basic</strong>، APIهای منتشرشده مستقیماً از طریق Applicationهای تعریف‌شده در Workspace مصرف می‌شوند. هر Application هویت و Credential مستقل دارد و دسترسی آن به APIها با سیاست‌های امنیتی و دسترسی Gateway کنترل می‌شود. در این مدل، برای مصرف مستقیم API نیازی به ایجاد Merchant، درخواست Merchant Product Access یا Application Subscription وجود ندارد.</p>
+<p><strong>انتشار API Product (API Product Publication)</strong> مفهوم دیگری است: Provider چند API منتشرشده و نسخه‌های مشخص آن‌ها را در قالب یک محصول قابل عرضه تعریف می‌کند، محصول را نسخه‌بندی می‌کند و در کاتالوگ منتشر می‌سازد. این قابلیت بخشی از API Product Management &amp; Catalog است و از بسته Professional ارائه می‌شود.</p>
+<p><strong>اعطای دسترسی Merchant (Merchant Access Grant)</strong> پس از انتشار API Product انجام می‌شود. Provider به Merchant دسترسی محصول را اعطا می‌کند و محدوده APIهای مجاز را مشخص می‌سازد؛ سپس Merchant می‌تواند APIهای مجاز را به Applicationهای خود تخصیص دهد. این جریان به Merchant Management نیاز دارد و از Professional آغاز می‌شود.</p>
+<table><thead><tr><th>قابلیت / مدل مصرف</th><th>Starter</th><th>Basic</th><th>Professional</th><th>Enterprise</th></tr></thead><tbody>
+<tr><td>انتشار API در Gateway</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>مصرف مستقیم API از طریق Applicationهای Workspace</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>هویت و Credential مستقل برای Application</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>تعریف و انتشار API Product در کاتالوگ</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+<tr><td>مدیریت Merchant و اعطای Merchant Product Access</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+<tr><td>تخصیص APIهای مجاز محصول به Applicationهای Merchant</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+</tbody></table>
+<p class="muted">بنابراین، وجود قابلیت انتشار API در Starter و Basic به معنی وجود کاتالوگ API Product یا چرخه مدیریت Merchant نیست. این دو لایه تجاری و مدیریتی از Professional اضافه می‌شوند.</p>
+</section>
+</main>
  <footer class="footer"><span><b>ELNUS إلنوس</b> — پلتفرم ایجاد، اتصال و مدیریت خدمات دیجیتال</span><span>سند معرفی اولیه | جزئیات نهایی منوط به بررسی و توافق طرفین است.</span></footer>
 </div>
 </div>
