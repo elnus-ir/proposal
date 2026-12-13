@@ -171,7 +171,13 @@ body>main footer{border-color:var(--border)!important}
 <section><h2>۸. معیارهای پذیرش پیشنهادی</h2><ul><li>نصب موفق نسخه و بسته مورد توافق در محیط تعیین‌شده.</li><li>دسترسی کاربران مجاز به محیط مدیریتی مطابق نقش‌های مصوب.</li><li>ایجاد، پیکربندی و انتشار حداقل سناریوهای Endpoint مندرج در Scope نهایی.</li><li>اجرای موفق تست‌های عملکردی و امنیتی توافق‌شده در محدوده مسئولیت ELNUS.</li><li>تحویل مستندات و برگزاری جلسات انتقال دانش مندرج در قرارداد.</li></ul><p class="muted">معیارهای کمی، تعداد سناریوها، داده‌های آزمون، نتایج مورد انتظار و روش ثبت نقص باید در سند Acceptance Criteria نهایی شوند.</p></section>
 <section><h2>۹. اطلاعات موردنیاز برای نهایی‌سازی</h2><table><tr><th>موضوع</th><th>اطلاعات موردنیاز</th></tr><tr><td>API و سامانه‌ها</td><td>تعداد و نوع APIها، پروتکل‌ها، سامانه‌های مبدأ/مقصد و سناریوهای اولویت‌دار</td></tr><tr><td>امنیت</td><td>روش‌های احراز هویت، الزامات شبکه، گواهی‌ها، مدیریت Secret و الزامات ممیزی</td></tr><tr><td>زیرساخت</td><td>محیط‌ها، سیستم‌عامل/پلتفرم، پایگاه داده، منابع و محدودیت‌های شبکه</td></tr><tr><td>بارکاری</td><td>ترافیک متوسط و اوج، هم‌زمانی، اندازه Payload و الگوی رشد</td></tr><tr><td>عملیات</td><td>نیازهای مانیتورینگ، پشتیبان‌گیری، بازیابی، پشتیبانی و پنجره‌های نگهداری</td></tr></table></section>
 <section><h2>۱۰. گام بعدی</h2><p>پس از بررسی این پیشنهاد، جلسه Discovery برای تکمیل دامنه، تعیین اولویت‌ها، بررسی زیرساخت و ثبت موارد خارج از دامنه برگزار می‌شود. سپس نسخه نهایی پیشنهاد فنی، برنامه تحویل و پیشنهاد تجاری متناسب با Scope تأییدشده ارائه خواهد شد.</p></section>
-<footer>ELNUS إلنوس · سند پیشنهادی جهت بررسی اولیه · اطلاعات نهایی تابع توافق فنی و قراردادی طرفین است.</footer></main><script>
+<footer>ELNUS إلنوس · سند پیشنهادی جهت بررسی اولیه · اطلاعات نهایی تابع توافق فنی و قراردادی طرفین است.</footer><section id="api-publication-consumption-model">
+<h2>مدل انتشار و مصرف API در بسته Professional</h2>
+<p>Professional تمام قابلیت‌های انتشار API در Gateway و مصرف مستقیم از طریق Applicationهای Workspace را حفظ می‌کند. علاوه بر آن، دو لایه مستقل برای عرضه سازمانی API فراهم می‌شود:</p>
+<ol><li><strong>API Product Publication:</strong> Provider از طریق API Product Management &amp; Catalog، APIهای منتشرشده و نسخه‌های مشخص آن‌ها را در قالب API Product ترکیب، نسخه‌بندی و در کاتالوگ منتشر می‌کند.</li><li><strong>Merchant Access Grant:</strong> Provider از طریق Merchant Management به Merchant دسترسی محصول اعطا می‌کند و APIهای مجاز را تعیین می‌نماید. Merchant می‌تواند همان APIهای مجاز را به Applicationهای خود تخصیص دهد.</li></ol>
+<p>مشاهده محصول در کاتالوگ به معنی اعطای دسترسی نیست. MerchantProductAccess، Application Subscription و Application API Access در Merchant Management مدیریت می‌شوند. مصرف مستقیم Applicationهای Workspace نیز همچنان مستقل از این چرخه در دسترس است.</p>
+</section>
+</main><script>
  (function(){
  const sidebar=document.querySelector('.proposal-sidebar');
  const headings=[...document.querySelectorAll('body>main h2,body>main h1:not(.hero h1)')];
